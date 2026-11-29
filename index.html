@@ -1,1 +1,317 @@
 
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B0C0E" />
+    <title>IRON &amp; VOLT — Athletic Performance &amp; Strength Club | BNAVAT</title>
+    <meta
+      name="description"
+      content="IRON & VOLT is a high-craft strength, conditioning, and athletic performance club engineered with calibrated racks, 1-on-1 coaching, and recovery suites."
+    />
+    <meta property="og:title" content="IRON &amp; VOLT — Athletic Performance &amp; Strength Club" />
+    <meta
+      property="og:description"
+      content="Built for raw performance. Explore calibrated strength zones, training programs, transparent INR memberships, and instant 3-day trial booking."
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0C0E'/%3E%3Cpath d='M18 14h16c7.5 0 12 4.2 12 10.2 0 4.5-2.6 7.7-6.6 9 5.1 1.4 8.2 5 8.2 10.2C48.6 50.4 43.2 54 34.8 54H18V14zm9.5 16.5h6.1c3.4 0 5.5-1.8 5.5-4.7 0-2.9-2.1-4.6-5.5-4.6h-6.1v9.3zm0 15.8h7.1c3.8 0 6.1-1.9 6.1-5 0-3.2-2.3-5-6.1-5h-7.1v10z' fill='%23FF5A1F'/%3E%3C/svg%3E"
+    />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/sections.css" />
+  </head>
+  <body>
+    <div id="preloader" class="preloader" aria-live="polite">
+      <div class="preloader-inner">
+        <div class="preloader-top">
+          <span id="preloader-brand" class="preloader-brand">IRON &amp; VOLT</span>
+          <span id="preloader-pct" class="preloader-pct">0%</span>
+        </div>
+        <div class="preloader-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="preloader-bar" class="preloader-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <header class="nav-wrap" aria-label="Primary Navigation">
+      <nav class="pill-nav">
+        <a href="#hero" class="brand-mark" id="nav-brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span id="nav-brand-text">IRON &amp; VOLT</span>
+        </a>
+        <div class="nav-links">
+          <a href="#programs">Programs</a>
+          <a href="#memberships">Memberships</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#faq">FAQ</a>
+          <a href="#visit">Visit</a>
+        </div>
+        <a href="#trial" class="nav-cta" id="nav-trial-btn">Free Trial</a>
+      </nav>
+    </header>
+
+    <main id="app">
+      <!-- Full-Viewport Interactive 3D Hero -->
+      <section id="hero" class="hero-section" aria-label="Interactive 3D Strength Arena">
+        <canvas id="hero-canvas" class="hero-canvas"></canvas>
+        <div class="hero-vignette" aria-hidden="true"></div>
+        <div id="hero-watermark" class="hero-watermark" aria-hidden="true">STRENGTH</div>
+
+        <div id="context-lost-banner" class="context-lost-banner hidden" role="alert">
+          <span>WebGL rendering context paused.</span>
+          <button type="button" id="restore-context-btn" class="btn-ghost-sm">Restore Arena</button>
+        </div>
+
+        <div class="hero-overlay">
+          <div class="hero-top-row">
+            <div class="hero-copy">
+              <p id="hero-eyebrow" class="hero-eyebrow">PERFORMANCE STRENGTH CLUB</p>
+              <h1 id="hero-headline" class="hero-headline">Built for Raw Performance.</h1>
+              <p id="hero-subline" class="hero-subline">
+                Calibrated Olympic platforms, structured coaching blocks, and recovery suites in one disciplined space.
+              </p>
+              <div class="hero-actions">
+                <a href="#trial" id="hero-primary-cta" class="btn-volt">Claim 3-Day Trial</a>
+                <a href="#memberships" id="hero-secondary-cta" class="btn-glass">View Memberships</a>
+              </div>
+            </div>
+
+            <aside class="coach-card glass-panel" aria-label="Head Performance Coach">
+              <div class="coach-badge-row">
+                <span class="coach-tag">HEAD COACH</span>
+                <span class="coach-cert" id="coach-cert">CSCS</span>
+              </div>
+              <div class="coach-main">
+                <div id="coach-monogram" class="coach-monogram" aria-hidden="true">VR</div>
+                <div>
+                  <h2 id="coach-name" class="coach-name">Coach Vikram Rathore</h2>
+                  <p id="coach-role" class="coach-role">Strength &amp; Conditioning Director</p>
+                </div>
+              </div>
+              <p id="coach-quote" class="coach-quote">
+                "Progressive load, clean mechanics, and measurable weekly output."
+              </p>
+            </aside>
+          </div>
+
+          <div class="hero-bottom-row">
+            <div class="camera-dock glass-panel" role="group" aria-label="3D Camera Angles">
+              <span class="dock-label">CAMERA</span>
+              <div id="camera-presets" class="camera-buttons"></div>
+            </div>
+
+            <div class="hotspot-hint glass-panel">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span id="hotspot-hint-text">Click 3D markers to inspect arena zones</span>
+            </div>
+          </div>
+
+          <div id="club-metrics" class="metrics-bar glass-panel" aria-label="Club Metrics"></div>
+        </div>
+
+        <!-- Raycasted 3D Hotspot Detail Drawer -->
+        <aside
+          id="hotspot-drawer"
+          class="hotspot-drawer glass-panel hidden"
+          role="dialog"
+          aria-modal="false"
+          aria-labelledby="drawer-title"
+        >
+          <div class="drawer-head">
+            <span id="drawer-code" class="drawer-code">01 / ZONE</span>
+            <button type="button" id="drawer-close-btn" class="drawer-close" aria-label="Close zone details">
+              ✕
+            </button>
+          </div>
+          <h3 id="drawer-title" class="drawer-title">Olympic Strength Zone</h3>
+          <p id="drawer-summary" class="drawer-summary"></p>
+          <ul id="drawer-specs" class="drawer-specs"></ul>
+          <div class="drawer-footer">
+            <button type="button" id="drawer-book-btn" class="btn-volt btn-full">Book Zone Session on WhatsApp</button>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Filterable Training Programs & Coaching Tabs (Warm Concrete) -->
+      <section id="programs" class="section-light" aria-labelledby="programs-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow-light">TRAINING SYSTEM</span>
+              <h2 id="programs-heading" class="section-title-light">Structured Coaching Programs</h2>
+            </div>
+            <p class="section-lead-light">
+              Small-group and coached blocks built around measurable strength and conditioning progression.
+            </p>
+          </div>
+
+          <div id="program-tabs" class="filter-tabs" role="tablist" aria-label="Training Program Categories"></div>
+          <div id="program-grid" class="cards-grid cards-grid-2" role="tabpanel"></div>
+        </div>
+      </section>
+
+      <!-- 3-Tier Transparent INR Membership Cards (Dark Obsidian) -->
+      <section id="memberships" class="section-dark" aria-labelledby="memberships-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow-dark">TRANSPARENT PRICING</span>
+              <h2 id="memberships-heading" class="section-title-dark">Club Membership Tiers</h2>
+            </div>
+            <p class="section-lead-dark">
+              All rates in ₹ with zero joining surprises or hidden locker fees.
+            </p>
+          </div>
+
+          <div id="membership-grid" class="pricing-grid"></div>
+        </div>
+      </section>
+
+      <!-- Verified Member Results & Interactive FAQ Accordion (Warm Concrete) -->
+      <section id="reviews" class="section-light" aria-labelledby="reviews-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow-light">MEMBER PROOF</span>
+              <h2 id="reviews-heading" class="section-title-light">Verified Member Results</h2>
+            </div>
+            <p class="section-lead-light">
+              Consistent training blocks, accountable coaching, and clean club standards.
+            </p>
+          </div>
+
+          <div id="reviews-grid" class="cards-grid cards-grid-3"></div>
+
+          <div id="faq" class="faq-block" aria-labelledby="faq-heading">
+            <div class="faq-header">
+              <span class="eyebrow-light">QUICK ANSWERS</span>
+              <h3 id="faq-heading" class="faq-title">Frequently Asked Questions</h3>
+            </div>
+            <div id="faq-list" class="faq-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Smart WhatsApp Trial Pass Builder & Club Location Card (Dark Obsidian) -->
+      <section id="trial" class="section-dark" aria-labelledby="trial-heading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow-dark">INSTANT PASS &amp; VISIT</span>
+              <h2 id="trial-heading" class="section-title-dark">Claim 3-Day Trial Pass</h2>
+            </div>
+            <p class="section-lead-dark">
+              Lock your complimentary 3-day floor pass and 1-on-1 movement screen via WhatsApp.
+            </p>
+          </div>
+
+          <div class="trial-layout">
+            <form id="trial-form" class="trial-form glass-dark-card" novalidate>
+              <div class="form-row">
+                <div class="field-group">
+                  <label for="member-name">Your Name</label>
+                  <input
+                    id="member-name"
+                    name="memberName"
+                    type="text"
+                    placeholder="Aarav Sharma"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
+                <div class="field-group">
+                  <label for="start-date">Preferred Start Date</label>
+                  <input id="start-date" name="startDate" type="date" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field-group">
+                  <label for="fitness-goal">Primary Goal</label>
+                  <select id="fitness-goal" name="fitnessGoal">
+                    <option value="Strength & Hypertrophy">Strength &amp; Hypertrophy</option>
+                    <option value="Athletic Conditioning & Fat Loss">Athletic Conditioning &amp; Fat Loss</option>
+                    <option value="1-on-1 Personal Training Assessment">1-on-1 Personal Training Assessment</option>
+                    <option value="Mobility & Recovery Reset">Mobility &amp; Recovery Reset</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="preferred-slot">Training Slot</label>
+                  <select id="preferred-slot" name="preferredSlot">
+                    <option value="Morning (06:00 AM – 09:30 AM)">Morning (06:00 AM – 09:30 AM)</option>
+                    <option value="Midday (10:00 AM – 04:00 PM)">Midday (10:00 AM – 04:00 PM)</option>
+                    <option value="Evening Peak (05:00 PM – 09:30 PM)">Evening Peak (05:00 PM – 09:30 PM)</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" id="trial-submit-btn" class="btn-volt btn-full btn-lg">
+                Generate WhatsApp 3-Day Trial Pass
+              </button>
+            </form>
+
+            <aside id="visit" class="location-card glass-dark-card" aria-label="Club Location and Hours">
+              <span class="card-kicker">CLUB FLOOR &amp; DESK</span>
+              <h3 id="club-location-title" class="location-title">IRON &amp; VOLT Flagship</h3>
+              <p id="club-address" class="location-address"></p>
+              <div class="location-meta">
+                <div>
+                  <span class="meta-label">DAILY HOURS</span>
+                  <strong id="club-hours" class="meta-value"></strong>
+                </div>
+                <div>
+                  <span class="meta-label">FRONT DESK</span>
+                  <a id="club-phone-link" href="tel:+918126452110" class="meta-value meta-link"></a>
+                </div>
+              </div>
+              <div class="location-actions">
+                <a
+                  id="google-maps-btn"
+                  href="https://maps.google.com/?q=Fatehabad+Road+Agra"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-glass btn-full"
+                >
+                  Open in Google Maps
+                </a>
+                <a id="direct-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-ghost-full">
+                  Chat on WhatsApp (+91 81264 52110)
+                </a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p id="footer-copy" class="footer-copy">© 2026 IRON &amp; VOLT Performance Club. All rights reserved.</p>
+        <a
+          id="bnavat-credit"
+          href="https://bnavat.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-credit"
+        >
+          Digital Architecture by BNAVAT
+        </a>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
