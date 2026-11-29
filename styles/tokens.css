@@ -1,1 +1,33 @@
+:root {
+  --bg-obsidian: #0b0c0e;
+  --bg-obsidian-elevated: #14161a;
+  --bg-warm-concrete: #f4f3ef;
+  --bg-warm-card: #ffffff;
+  --accent-volt: #ff5a1f;
+  --accent-volt-hover: #ff6e3a;
+  --accent-steel: #e8eaed;
+  --text-light: #f5f6f8;
+  --text-light-muted: rgba(245, 246, 248, 0.72);
+  --text-dark: #111214;
+  --text-dark-muted: rgba(17, 18, 20, 0.68);
+  --border-dark: rgba(255, 255, 255, 0.14);
+  --border-light: rgba(17, 18, 20, 0.12);
+  --glass-bg: rgba(16, 18, 22, 0.62);
+  --glass-blur: blur(18px);
+
+  --font-display: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --radius-pill: 999px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --container-max: 1200px;
+
+  --z-preloader: 90;
+  --z-nav: 50;
+  --z-drawer: 40;
+  --z-overlay: 20;
+  --z-canvas: 1;
+}
 
