@@ -218,3 +218,13 @@ h1, h2, h3, .brand-mark, .nav-cta, .footer-wordmark { font-family: var(--font-di
 #preloader .preloader-track{height:2px}
 #preloader.is-done{opacity:0;visibility:hidden;pointer-events:none}
 
+
+
+/* Athletic display system: robust local fallbacks remain active when fonts are offline. */
+h1, h2, h3, .brand-mark, .nav-cta, .footer-wordmark, .footer-credit {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+}
+.site-footer, .site-footer a, .site-footer p { text-rendering: optimizeLegibility; }
