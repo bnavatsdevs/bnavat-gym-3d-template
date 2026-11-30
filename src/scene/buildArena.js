@@ -205,7 +205,7 @@ function buildCableCrossover(materials) {
  box(1.8,.1,.16,0,.08,0,materials.rackSteel);box(1.8,.12,.16,0,2.62,0,materials.rackSteel);return g;
 }
 function buildConditioningZone(materials) {
- const g=new THREE.Group();g.position.set(2.55,0,1.9);
+ const g=new THREE.Group();g.position.set(2.55,0,1.0);
  const box=(w,h,d,x,y,z,mat)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;g.add(m);};
  box(.72,.12,.82,0,.16,0,materials.rackSteel);box(.12,.48,.12,0,.43,-.22,materials.rackSteel);
  [-.18,.18].forEach(x=>box(.07,.52,.07,x,.45,-.22,materials.brushedSteel));
@@ -308,6 +308,8 @@ export function buildArenaScene(scene, materials, profile, hotspots = []) {
   });
 
   const powerRack = buildPowerRack(materials);
+  const secondaryRack = buildPowerRack(materials);
+  secondaryRack.position.set(-4.55, 0.08, 0.7);
   const barbell = buildOlympicBarbell(materials);
   const deadliftBarbell = buildOlympicBarbell(materials);
   deadliftBarbell.position.set(0, 0.31, 0.55);
@@ -317,7 +319,7 @@ export function buildArenaScene(scene, materials, profile, hotspots = []) {
   const cableCrossover = buildCableCrossover(materials);
   const conditioningZone = buildConditioningZone(materials);
   const lightBeams = buildLightBeams();
-  root.add(powerRack, barbell, deadliftBarbell, dumbbellRack, overheadLights, benchPress, cableCrossover, conditioningZone, lightBeams);
+  root.add(powerRack, secondaryRack, barbell, deadliftBarbell, dumbbellRack, overheadLights, benchPress, cableCrossover, conditioningZone, lightBeams);
   const pedestrianSystem=buildWalkers(root,materials);
 
   // Subtle rising chalk/energy motes
@@ -408,6 +410,7 @@ export function buildArenaScene(scene, materials, profile, hotspots = []) {
     root.traverse((object) => { if (object.geometry) geometries.add(object.geometry); if (object.material?.userData?.arenaLocal) localMaterials.add(object.material); });
     geometries.forEach((geometry) => geometry.dispose());
     localMaterials.forEach((material) => material.dispose());
+    scene.remove(root);
   }
 
   return {
