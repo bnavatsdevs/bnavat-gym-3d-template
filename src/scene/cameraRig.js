@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 export function createCameraRig(camera, domElement, presets = []) {
   const isPortrait = () => window.innerWidth <= 1024 && window.innerHeight > window.innerWidth;
-  if (isPortrait()) camera.fov = 68;
+  if (isPortrait()) camera.fov = 74;
   camera.updateProjectionMatrix();
   const controls = new OrbitControls(camera, domElement);
   controls.enableDamping = true;
@@ -29,7 +29,7 @@ export function createCameraRig(camera, domElement, presets = []) {
     camera.position.set(...initial.position);
     if (isPortrait()) {
       const direction = camera.position.clone().sub(controls.target);
-      direction.x *= 1.13; direction.z *= 1.13; direction.y += 0.45;
+      direction.multiplyScalar(1.62);
       camera.position.copy(controls.target).add(direction);
     }
   } else camera.position.set(5.6, 3.8, 6.2);
