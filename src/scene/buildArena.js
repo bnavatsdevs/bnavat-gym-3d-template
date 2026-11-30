@@ -179,6 +179,38 @@ function buildOverheadLights(materials) {
   return rig;
 }
 
+
+function buildBenchPress(materials) {
+ const g=new THREE.Group();g.position.set(-2.65,0,.15);
+ const box=(w,h,d,x,y,z,mat)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;g.add(m);};
+ box(1.85,.09,.11,0,.82,0,materials.rackSteel);box(.82,.18,.34,0,.94,0,materials.liftingRubber);
+ [-.82,.82].forEach(x=>{box(.34,.12,.34,x,.58,0,materials.rackSteel);box(.09,.78,.09,x,.39,0,materials.rackSteel);box(.16,.07,.2,x,.91,0,materials.brushedSteel);box(.09,.06,.32,x,1.12,0,materials.bumperVolt);});
+ const bar=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,2.15,20),materials.brushedSteel);bar.rotation.z=Math.PI/2;bar.position.set(0,1.2,0);bar.castShadow=true;g.add(bar);
+ [-.91,.91].forEach(x=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.055,32),materials.bumperBlack);p.rotation.z=Math.PI/2;p.position.set(x,1.2,0);p.castShadow=true;g.add(p);});
+ return g;
+}
+function buildCableCrossover(materials) {
+ const g=new THREE.Group();g.position.set(2.65,0,-1.15);
+ const box=(w,h,d,x,y,z,mat)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;g.add(m);};
+ [-.82,.82].forEach(x=>{box(.12,2.55,.14,x,1.28,0,materials.rackSteel);box(.18,.12,.2,x,2.55,0,materials.brushedSteel);box(.12,1.05,.16,x,.65,0,materials.bumperBlack);for(let i=0;i<5;i++)box(.16,.075,.19,x,.28+i*.17,.02,materials.brushedSteel);const pulley=new THREE.Mesh(new THREE.TorusGeometry(.105,.025,8,20),materials.brushedSteel);pulley.position.set(x,2.35,.04);g.add(pulley);const cable=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,1.65,8),materials.brushedSteel);cable.position.set(x,1.48,.08);g.add(cable);const grip=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.32,12),materials.bumperVolt);grip.position.set(x,.55,.12);grip.rotation.z=Math.PI/2;g.add(grip);});
+ box(1.8,.1,.16,0,.08,0,materials.rackSteel);box(1.8,.12,.16,0,2.62,0,materials.rackSteel);return g;
+}
+function buildConditioningZone(materials) {
+ const g=new THREE.Group();g.position.set(2.55,0,1.9);
+ const box=(w,h,d,x,y,z,mat)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;g.add(m);};
+ box(.72,.12,.82,0,.16,0,materials.rackSteel);box(.12,.48,.12,0,.43,-.22,materials.rackSteel);
+ [-.18,.18].forEach(x=>box(.07,.52,.07,x,.45,-.22,materials.brushedSteel));
+ box(.12,.035,2.1,0,.025,1.18,materials.bumperVolt);
+ const wheelGeo=new THREE.TorusGeometry(.34,.035,10,28);[-.56,.56].forEach(x=>{const wheel=new THREE.Mesh(wheelGeo,materials.rackSteel);wheel.position.set(x,.42,2.55);g.add(wheel);});
+ const frame=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,1.05,10),materials.brushedSteel);frame.position.set(0,.7,2.55);frame.rotation.z=-.55;g.add(frame);
+ box(.48,.055,.24,0,1.15,2.15,materials.rackSteel);box(.42,.055,.12,0,.88,2.95,materials.liftingRubber);
+ const fan=new THREE.Mesh(new THREE.TorusGeometry(.24,.035,8,24),materials.brushedSteel);fan.position.set(0,.72,2.55);g.add(fan);return g;
+}
+function buildLightBeams() {
+ const g=new THREE.Group();const mat=new THREE.MeshBasicMaterial({color:0xff8a55,transparent:true,opacity:.07,depthWrite:false,side:THREE.DoubleSide});
+ [-2.4,0,2.4].forEach(x=>{const beam=new THREE.Mesh(new THREE.ConeGeometry(.72,3.1,24,1,true),mat);beam.position.set(x,3.25,-.8);beam.rotation.x=Math.PI;g.add(beam);});return g;
+}
+
 export function buildArenaScene(scene, materials, profile, hotspots = []) {
   const root = new THREE.Group();
   scene.add(root);
@@ -211,7 +243,11 @@ export function buildArenaScene(scene, materials, profile, hotspots = []) {
   const barbell = buildOlympicBarbell(materials);
   const dumbbellRack = buildDumbbellRack(materials);
   const overheadLights = buildOverheadLights(materials);
-  root.add(powerRack, barbell, dumbbellRack, overheadLights);
+  const benchPress = buildBenchPress(materials);
+  const cableCrossover = buildCableCrossover(materials);
+  const conditioningZone = buildConditioningZone(materials);
+  const lightBeams = buildLightBeams();
+  root.add(powerRack, barbell, dumbbellRack, overheadLights, benchPress, cableCrossover, conditioningZone, lightBeams);
 
   // Subtle rising chalk/energy motes
   const moteGeo = new THREE.OctahedronGeometry(0.016, 0);
@@ -285,10 +321,9 @@ export function buildArenaScene(scene, materials, profile, hotspots = []) {
   }
 
   function dispose() {
-    moteGeo.dispose();
-    hitGeo.dispose();
-    coreGeo.dispose();
-    ringGeo.dispose();
+    const geometries = new Set();
+    root.traverse((object) => { if (object.geometry) geometries.add(object.geometry); });
+    geometries.forEach((geometry) => geometry.dispose());
     hitMatInvisible.dispose();
   }
 
