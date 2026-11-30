@@ -70,6 +70,10 @@ export class SceneManager {
     const floorFill = new THREE.PointLight(0xffd6bd, 0.85, 13, 2);
     floorFill.position.set(0, 3.1, 0);
     this.scene.add(floorFill);
+    // Soft perimeter pools keep reception and the rear cardio row legible.
+    [[-3.1,2.55,-2.55],[3.1,2.55,-2.55],[-3.1,2.45,2.45],[3.1,2.45,2.45]].forEach(([x,y,z])=>{
+      const pool=new THREE.PointLight(0xe8edf5,.48,7.5,2);pool.position.set(x,y,z);this.scene.add(pool);
+    });
   }
 
   handleResize = () => {

@@ -15,8 +15,8 @@
   --glass-bg: rgba(16, 18, 22, 0.62);
   --glass-blur: blur(18px);
 
-  --font-display: 'Oswald', 'Bebas Neue', 'Chakra Petch', Impact, 'Arial Narrow', sans-serif;
-  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Bebas Neue', 'Chakra Petch', Impact, 'Arial Narrow', sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Chakra Petch', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-utility: 'Plus Jakarta Sans', 'Arial', sans-serif;
 
   --radius-pill: 999px;
@@ -32,3 +32,5 @@
   --z-canvas: 1;
 }
 
+
+:root{--bg-obsidian:#0B0C0E;--bg-obsidian-elevated:#14161A;--bg-warm-concrete:#F4F3EF;--accent-volt:#FF5A1F;--accent-steel:#E8EAED;--glass-bg:rgba(20,22,26,.68);--glass-blur:blur(18px);--font-display:'Bebas Neue','Chakra Petch',Impact,'Arial Narrow',sans-serif;--font-body:'Plus Jakarta Sans','Chakra Petch',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}

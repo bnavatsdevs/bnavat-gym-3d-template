@@ -8,6 +8,7 @@ export function hydrateDom(config) {
   const root = document.documentElement;
   if (config.theme) {
     if (config.theme.obsidianBg) root.style.setProperty('--bg-obsidian', config.theme.obsidianBg);
+    if (config.theme.obsidianElevated) root.style.setProperty('--bg-obsidian-elevated', config.theme.obsidianElevated);
     if (config.theme.warmConcreteBg)
       root.style.setProperty('--bg-warm-concrete', config.theme.warmConcreteBg);
     if (config.theme.voltAccent) root.style.setProperty('--accent-volt', config.theme.voltAccent);
@@ -218,13 +219,11 @@ export function hydrateDom(config) {
   }
 
   const directWaBtn = document.getElementById('direct-wa-btn');
-  if (directWaBtn) {
-    directWaBtn.textContent = `Chat on WhatsApp (${config.phoneDisplay})`;
-    directWaBtn.href = buildWhatsAppUrl(
-      config.whatsappNumber,
-      `Hi ${config.clubName}, I'd like quick info about visiting the club.`
-    );
-  }
+  if (directWaBtn) { directWaBtn.textContent=`Chat on WhatsApp (${config.phoneDisplay})`; directWaBtn.href=buildWhatsAppUrl(config.whatsappNumber,`Hi ${config.clubName}, I'd like quick info about visiting the club.`); }
+  const footerPhone=document.getElementById('footer-phone-link');if(footerPhone){footerPhone.href=config.phoneHref;footerPhone.textContent=config.phoneDisplay;}
+  const footerEmail=document.getElementById('footer-email-link');if(footerEmail){footerEmail.href=`mailto:${config.email}`;footerEmail.textContent=config.email;}
+  const footerWhatsApp=document.getElementById('footer-wa-link');if(footerWhatsApp)footerWhatsApp.href=buildWhatsAppUrl(config.whatsappNumber,`Hi ${config.clubName}, I'd like to book a 3-day trial.`);
+  const footerMaps=document.getElementById('footer-map-link');if(footerMaps)footerMaps.href=config.googleMapsUrl;
 
   // Footer & BNAVAT Attribution
   setText('footer-copy', `© 2026 ${config.clubName} Performance Club. All rights reserved. All prices in ₹. Zero joining fees.`);

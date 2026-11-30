@@ -14,13 +14,14 @@ export const CONFIG = {
   googleMapsUrl: 'https://maps.google.com/?q=Fatehabad+Road+Agra+282001',
   theme: {
     obsidianBg: '#0B0C0E',
+    obsidianElevated: '#14161A',
     warmConcreteBg: '#F4F3EF',
     voltAccent: '#FF5A1F',
     steelAccent: '#E8EAED',
   },
   hero: {
     eyebrow: 'PERFORMANCE STRENGTH CLUB',
-    headline: 'Built for Raw Performance.',
+    headline: 'BUILT FOR RAW PERFORMANCE.',
     subline:
       'Train across dedicated lifting platforms, a full power rack, bench press, cable stations, dumbbells and conditioning equipment.',
     primaryCta: 'Claim 3-Day Trial',

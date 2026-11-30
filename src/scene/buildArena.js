@@ -152,18 +152,17 @@ function makeWalkers(root, materials) {
   }
   return { route, walkers };
 }
-function makeArchitecture(root, materials) {
-  // Open perimeter: low plinths and illuminated portal columns frame the floor
-  // without placing a solid wall between the camera and the equipment.
-  [-4.15, 4.15].forEach(x => {
-    box(root, materials.rackSteel, [0.12, 2.45, 0.12], [x, 1.22, -3.35]);
-    box(root, materials.ledBar, [0.16, 0.045, 0.16], [x, 2.48, -3.35], false);
-  });
-  [-3.45, 3.45].forEach(x => box(root, materials.brushedSteel, [0.035, 0.012, 6.75], [x, 0.018, 0], false));
-  [-3.45, -1.15, 1.15, 3.45].forEach(z => {
-    box(root, materials.rackSteel, [8.2, 0.045, 0.055], [0, 3.0, z], false);
-    box(root, materials.ledBar, [7.7, 0.035, 0.08], [0, 2.96, z], false);
-  });
+function makeArchitecture(root,materials){
+  box(root,materials.wallConcrete,[9,2.55,.18],[0,1.275,-3.68]);box(root,materials.brushedSteel,[9,.055,.22],[0,2.57,-3.68],false);
+  for(let x=-3.6;x<=3.61;x+=1.2){box(root,materials.rackSteel,[.045,2.35,.035],[x,1.28,-3.575],false);box(root,materials.ledBar,[.025,1.55,.025],[x+.12,1.72,-3.565],false);}
+  [-4.42,4.42].forEach(x=>{box(root,materials.wallConcrete,[.16,1.55,7.2],[x,.775,0]);box(root,materials.brushedSteel,[.2,.055,7.2],[x,1.57,0],false);[-3.35,0,3.35].forEach(z=>{box(root,materials.rackSteel,[.12,2.75,.12],[x,1.375,z]);box(root,materials.ledBar,[.045,1.35,.045],[x*.985,2.05,z],false);});});
+  [-3.45,3.45].forEach(x=>{box(root,materials.wallConcrete,[2.1,.72,.16],[x,.36,3.68]);box(root,materials.brushedSteel,[2.1,.045,.2],[x,.74,3.68],false);});
+  [-3.15,-1.05,1.05,3.15].forEach(z=>{box(root,materials.rackSteel,[8.25,.07,.09],[0,3,z],false);box(root,materials.ledBar,[7.85,.035,.085],[0,2.94,z],false);});
+  [-3.2,0,3.2].forEach(x=>box(root,materials.brushedSteel,[.045,.035,6.65],[x,2.88,0],false));
+}
+function makeFloorZones(root,materials){
+ const lines=[[[-4.15,.014,-3.35],[8.3,.018,.035]],[[-4.15,.014,3.35],[8.3,.018,.035]],[[-4.15,.014,-3.35],[.035,.018,6.7]],[[4.15,.014,-3.35],[.035,.018,6.7]],[[-3.45,.016,-1.45],[2.4,.02,.035]],[[-3.45,.016,1.45],[2.4,.02,.035]],[[0,.016,-1.45],[2.4,.02,.035]],[[0,.016,1.45],[2.4,.02,.035]],[[2.45,.016,-1.35],[1.4,.02,.035]],[[2.45,.016,1.85],[1.4,.02,.035]]];
+ lines.forEach(([p,s],i)=>box(root,i%3===0?materials.bumperVolt:materials.brushedSteel,s,p,false));
 }
 
 export function buildArenaScene(scene, materials, profile, hotspots = []) {

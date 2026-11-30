@@ -32,8 +32,8 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Bebas+Neue&family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Bebas+Neue&family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Chakra+Petch:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    
     <link rel="stylesheet" href="./styles/tokens.css" />
     <link rel="stylesheet" href="./styles/base.css" />
     <link rel="stylesheet" href="./styles/sections.css" />
@@ -252,21 +252,12 @@
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <a href="#hero" class="footer-wordmark" aria-label="Club home"><span id="footer-brand-text">IRON &amp; VOLT</span></a>
-        <p id="footer-copy" class="footer-copy">© 2026 IRON &amp; VOLT Performance Club. All rights reserved.</p>
-        <a
-          id="bnavat-credit"
-          href="https://bnavat.vercel.app/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="footer-credit"
-        >
-          Digital Architecture by BNAVAT
-        </a>
-      </div>
-    </footer>
+    <footer class="site-footer"><div class="container footer-inner">
+      <div class="footer-brand-column"><a href="#hero" class="footer-wordmark" aria-label="Club home"><span id="footer-brand-text">IRON &amp; VOLT</span></a><p id="footer-copy" class="footer-copy">© 2026 IRON &amp; VOLT Performance Club. All rights reserved.</p></div>
+      <nav class="footer-column" aria-label="Footer quick links"><h2 class="footer-column-title">Explore</h2><a href="#programs">Training Programs</a><a href="#memberships">Memberships</a><a href="#reviews">Member Reviews</a><a href="#faq">FAQs</a></nav>
+      <div class="footer-column"><h2 class="footer-column-title">Front Desk</h2><a id="footer-phone-link" href="tel:+918126452110">+91 81264 52110</a><a id="footer-email-link" href="mailto:bnavatdevs@gmail.com">bnavatdevs@gmail.com</a><a id="footer-wa-link" href="https://wa.me/918126452110" target="_blank" rel="noopener noreferrer">WhatsApp the Club</a><a id="footer-map-link" href="https://maps.google.com/?q=Fatehabad+Road+Agra+282001" target="_blank" rel="noopener noreferrer">Google Maps Directions</a></div>
+      <div class="footer-credit-column"><span class="footer-kicker">BUILT WITH INTENT</span><a id="bnavat-credit" href="https://bnavat.vercel.app/" target="_blank" rel="noopener noreferrer" class="footer-credit">Digital Architecture by BNAVAT</a></div>
+    </div></footer>
 
     <script type="module" src="./src/main.js"></script>
   </body>

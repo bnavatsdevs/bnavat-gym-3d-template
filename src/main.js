@@ -4,17 +4,21 @@ import { hydrateDom } from './ui/domHydrator.js';
 let sceneManager = null;
 let uiController = null;
 let booted = false;
+let progressTimer = null;
+let progressValue = 0;
 
 function setProgress(value) {
   const pct = document.getElementById('preloader-pct');
   const bar = document.getElementById('preloader-bar');
   const track = document.querySelector('.preloader-track');
-  const next = Math.max(0, Math.min(100, Math.round(value)));
+  const next = Math.max(progressValue, Math.max(0, Math.min(100, Math.round(value))));
+  progressValue = next;
   if (pct) pct.textContent = `${next}%`;
   if (bar) bar.style.width = `${next}%`;
   if (track) track.setAttribute('aria-valuenow', String(next));
 }
 function finishPreloader() {
+  if(progressTimer){window.clearInterval(progressTimer);progressTimer=null;}
   setProgress(100);
   const preloader = document.getElementById('preloader');
   if (preloader) {
@@ -75,7 +79,8 @@ function boot() {
   booted = true;
   try { hydrateDom(CONFIG); }
   catch (error) { console.warn('[BNAVAT] DOM hydration partially failed.', error); }
-  setProgress(35);
+  setProgress(0);
+  progressTimer=window.setInterval(()=>{if(progressValue>=88){window.clearInterval(progressTimer);progressTimer=null;return;}setProgress(Math.min(88,progressValue+8));},85);
   initializeInteractions();
   // Start loading Three.js immediately after DOM hydration, not during idle time.
   requestAnimationFrame(() => initializeArena());
@@ -84,7 +89,7 @@ function boot() {
   window.setTimeout(() => {
     const preloader = document.getElementById('preloader');
     if (preloader && !preloader.classList.contains('is-done')) finishPreloader();
-  }, 5000);
+  }, 2800);
   window.addEventListener('beforeunload', () => {
     try { sceneManager?.dispose(); }
     catch (error) { console.warn('[BNAVAT] Scene cleanup failed.', error); }
