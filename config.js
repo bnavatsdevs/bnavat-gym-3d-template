@@ -113,7 +113,6 @@ export const CONFIG = {
       summary: 'A graduated dumbbell run on a stable two-tier steel rack, with brushed handles and clearly staged free weights.',
       specs: ['Graduated pairs for progressive loading', 'Two-tier heavy steel storage', 'Open access for accessory and unilateral work'],
     },
-  ],
     {
       id: 'bench-press',
       code: '04 / BENCH',
