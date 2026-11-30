@@ -29,9 +29,10 @@
         }
       }
     </script>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./styles/tokens.css" />
     <link rel="stylesheet" href="./styles/base.css" />
     <link rel="stylesheet" href="./styles/sections.css" />
@@ -67,84 +68,34 @@
     </header>
 
     <main id="app">
-      <!-- Full-Viewport Interactive 3D Hero -->
+      <!-- Editorial hero + isolated interactive arena stage -->
       <section id="hero" class="hero-section" aria-label="Interactive 3D Strength Arena">
-        <canvas id="hero-canvas" class="hero-canvas"></canvas>
-        <div class="hero-vignette" aria-hidden="true"></div>
-        <div id="hero-watermark" class="hero-watermark" aria-hidden="true">STRENGTH</div>
-
-        <div id="context-lost-banner" class="context-lost-banner hidden" role="alert">
-          <span>WebGL rendering context paused.</span>
-          <button type="button" id="restore-context-btn" class="btn-ghost-sm">Restore Arena</button>
+        <div class="hero-editorial">
+          <div class="hero-copy">
+            <p id="hero-eyebrow" class="hero-eyebrow">PERFORMANCE STRENGTH CLUB</p>
+            <h1 id="hero-headline" class="hero-headline">Built for Raw Performance.</h1>
+            <p id="hero-subline" class="hero-subline">Calibrated Olympic platforms, structured coaching blocks, and recovery suites in one disciplined space.</p>
+            <div class="hero-actions"><a href="#trial" id="hero-primary-cta" class="btn-volt">Claim 3-Day Trial</a><a href="#memberships" id="hero-secondary-cta" class="btn-glass">View Memberships</a></div>
+          </div>
+          <aside class="coach-card glass-panel" aria-label="Head Performance Coach">
+            <div class="coach-badge-row"><span class="coach-tag">HEAD COACH</span><span class="coach-cert" id="coach-cert">CSCS</span></div>
+            <div class="coach-main"><div id="coach-monogram" class="coach-monogram" aria-hidden="true">VR</div><div><h2 id="coach-name" class="coach-name">Coach Vikram Rathore</h2><p id="coach-role" class="coach-role">Strength &amp; Conditioning Director</p></div></div>
+            <p id="coach-quote" class="coach-quote">"Progressive load, clean mechanics, and measurable weekly output."</p>
+          </aside>
         </div>
-
-        <div class="hero-overlay">
-          <div class="hero-top-row">
-            <div class="hero-copy">
-              <p id="hero-eyebrow" class="hero-eyebrow">PERFORMANCE STRENGTH CLUB</p>
-              <h1 id="hero-headline" class="hero-headline">Built for Raw Performance.</h1>
-              <p id="hero-subline" class="hero-subline">
-                Calibrated Olympic platforms, structured coaching blocks, and recovery suites in one disciplined space.
-              </p>
-              <div class="hero-actions">
-                <a href="#trial" id="hero-primary-cta" class="btn-volt">Claim 3-Day Trial</a>
-                <a href="#memberships" id="hero-secondary-cta" class="btn-glass">View Memberships</a>
-              </div>
-            </div>
-
-            <aside class="coach-card glass-panel" aria-label="Head Performance Coach">
-              <div class="coach-badge-row">
-                <span class="coach-tag">HEAD COACH</span>
-                <span class="coach-cert" id="coach-cert">CSCS</span>
-              </div>
-              <div class="coach-main">
-                <div id="coach-monogram" class="coach-monogram" aria-hidden="true">VR</div>
-                <div>
-                  <h2 id="coach-name" class="coach-name">Coach Vikram Rathore</h2>
-                  <p id="coach-role" class="coach-role">Strength &amp; Conditioning Director</p>
-                </div>
-              </div>
-              <p id="coach-quote" class="coach-quote">
-                "Progressive load, clean mechanics, and measurable weekly output."
-              </p>
-            </aside>
-          </div>
-
-          <div class="hero-bottom-row">
-            <div class="camera-dock glass-panel" role="group" aria-label="3D Camera Angles">
-              <span class="dock-label">CAMERA</span>
-              <div id="camera-presets" class="camera-buttons"></div>
-            </div>
-
-            <div class="hotspot-hint glass-panel">
-              <span class="pulse-dot" aria-hidden="true"></span>
-              <span id="hotspot-hint-text">Click 3D markers to inspect arena zones</span>
-            </div>
-          </div>
-
-          <div id="club-metrics" class="metrics-bar glass-panel" aria-label="Club Metrics"></div>
+        <div class="arena-stage" aria-label="Interactive 3D gym arena viewport">
+          <canvas id="hero-canvas" class="hero-canvas"></canvas><div class="hero-vignette" aria-hidden="true"></div><div id="hero-watermark" class="hero-watermark" aria-hidden="true">STRENGTH</div>
+          <div id="context-lost-banner" class="context-lost-banner hidden" role="alert"><span>WebGL rendering context paused.</span><button type="button" id="restore-context-btn" class="btn-ghost-sm">Restore Arena</button></div>
         </div>
-
-        <!-- Raycasted 3D Hotspot Detail Drawer -->
-        <aside
-          id="hotspot-drawer"
-          class="hotspot-drawer glass-panel hidden"
-          role="dialog"
-          aria-modal="false"
-          aria-labelledby="drawer-title"
-        >
-          <div class="drawer-head">
-            <span id="drawer-code" class="drawer-code">01 / ZONE</span>
-            <button type="button" id="drawer-close-btn" class="drawer-close" aria-label="Close zone details">
-              ✕
-            </button>
-          </div>
-          <h3 id="drawer-title" class="drawer-title">Olympic Strength Zone</h3>
-          <p id="drawer-summary" class="drawer-summary"></p>
-          <ul id="drawer-specs" class="drawer-specs"></ul>
-          <div class="drawer-footer">
-            <button type="button" id="drawer-book-btn" class="btn-volt btn-full">Book Zone Session on WhatsApp</button>
-          </div>
+        <div class="hero-controls">
+          <div class="camera-dock glass-panel" role="group" aria-label="3D Camera Angles"><span class="dock-label">CAMERA</span><div id="camera-presets" class="camera-buttons"></div></div>
+          <div class="hotspot-hint glass-panel"><span class="pulse-dot" aria-hidden="true"></span><span id="hotspot-hint-text">Click 3D markers to inspect arena zones</span></div>
+        </div>
+        <div id="club-metrics" class="metrics-bar glass-panel" aria-label="Club Metrics"></div>
+        <aside id="hotspot-drawer" class="hotspot-drawer glass-panel hidden" role="dialog" aria-modal="false" aria-labelledby="drawer-title">
+          <div class="drawer-head"><span id="drawer-code" class="drawer-code">01 / ZONE</span><button type="button" id="drawer-close-btn" class="drawer-close" aria-label="Close zone details">✕</button></div>
+          <h3 id="drawer-title" class="drawer-title">Olympic Strength Zone</h3><p id="drawer-summary" class="drawer-summary"></p><ul id="drawer-specs" class="drawer-specs"></ul>
+          <div class="drawer-footer"><button type="button" id="drawer-book-btn" class="btn-volt btn-full">Book Zone Session on WhatsApp</button></div>
         </aside>
       </section>
 
