@@ -76,12 +76,12 @@ export const CONFIG = {
     {
       id: 'olympic-strength',
       code: '01 / STRENGTH',
-      title: '01. Olympic Strength Zone',
+      title: '01. Deadlift Platform & Power Rack',
       position: [-0.25, 1.45, -0.45],
       cameraPosition: [5.4, 3.2, 6.2],
       cameraTarget: [-0.35, 1.15, 0.1],
       summary:
-        'Competition-spec power racks, knurled Olympic barbells, calibrated bumper sets, and shock-absorbing lifting decks.',
+        'A dedicated rubber deadlift deck with steel corner inlays and a loaded knurled Olympic bar, beside a full power rack with pull-up bar and J-cups.',
       specs: [
         '45+ competition power & squat racks',
         'Calibrated kg & lb bumper plate sets',
