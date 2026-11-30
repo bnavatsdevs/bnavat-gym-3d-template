@@ -6,7 +6,7 @@ export function buildWhatsAppUrl(phoneNumber, message) {
 
 export function createTrialPassMessage(clubName, payload) {
   const name = (payload.memberName || 'Athlete').trim();
-  const goal = (payload.fitnessGoal || 'Strength & Hypertrophy').trim();
+  const goal = (payload.fitnessGoal || 'Strength & Muscle').trim();
   const slot = (payload.preferredSlot || 'Morning').trim();
   const date = (payload.startDate || 'Today').trim();
 
