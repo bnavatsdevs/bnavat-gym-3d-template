@@ -6,7 +6,7 @@ export function createCameraRig(camera, domElement, presets = []) {
   controls.enableDamping = true;
   controls.dampingFactor = 0.075;
   controls.minDistance = 3.2;
-  controls.maxDistance = 18;
+  controls.maxDistance = 22;
   controls.maxPolarAngle = Math.PI * 0.485;
   controls.minPolarAngle = 0.18;
   controls.target.set(0, 1.05, 0);
@@ -23,10 +23,17 @@ export function createCameraRig(camera, domElement, presets = []) {
   const desiredPos = new THREE.Vector3();
   const desiredTarget = new THREE.Vector3();
 
+  const isPortrait = () => window.innerWidth <= 1024 && window.innerHeight > window.innerWidth;
   const initialPreset = presets[0];
   if (initialPreset) {
-    camera.position.set(...initialPreset.position);
     controls.target.set(...initialPreset.target);
+    const position = new THREE.Vector3(...initialPreset.position);
+    if (isPortrait()) {
+      const direction = position.clone().sub(controls.target);
+      direction.x *= 1.16; direction.z *= 1.16; direction.y += 0.35;
+      position.copy(controls.target).add(direction);
+    }
+    camera.position.copy(position);
     controls.update();
   }
 
@@ -44,8 +51,13 @@ export function createCameraRig(camera, domElement, presets = []) {
   function focusPreset(presetId) {
     const entry = presetMap.get(presetId);
     if (!entry) return;
-    desiredPos.copy(entry.position);
     desiredTarget.copy(entry.target);
+    desiredPos.copy(entry.position);
+    if (isPortrait()) {
+      const direction = desiredPos.clone().sub(desiredTarget);
+      direction.x *= 1.16; direction.z *= 1.16; direction.y += 0.35;
+      desiredPos.copy(desiredTarget).add(direction);
+    }
     transitionActive = true;
   }
 
