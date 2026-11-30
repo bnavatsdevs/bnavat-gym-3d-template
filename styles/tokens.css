@@ -15,9 +15,9 @@
   --glass-bg: rgba(16, 18, 22, 0.62);
   --glass-blur: blur(18px);
 
-  --font-display: 'Chakra Petch', 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+  --font-display: 'Oswald', 'Bebas Neue', 'Chakra Petch', Impact, 'Arial Narrow', sans-serif;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-utility: 'Space Grotesk', 'Arial', sans-serif;
+  --font-utility: 'Plus Jakarta Sans', 'Arial', sans-serif;
 
   --radius-pill: 999px;
   --radius-lg: 20px;
