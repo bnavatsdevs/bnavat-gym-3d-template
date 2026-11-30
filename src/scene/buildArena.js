@@ -207,7 +207,7 @@ function buildConditioningZone(materials) {
  const fan=new THREE.Mesh(new THREE.TorusGeometry(.24,.035,8,24),materials.brushedSteel);fan.position.set(0,.72,2.55);g.add(fan);return g;
 }
 function buildLightBeams() {
- const g=new THREE.Group();const mat=new THREE.MeshBasicMaterial({color:0xff8a55,transparent:true,opacity:.07,depthWrite:false,side:THREE.DoubleSide});
+ const g=new THREE.Group();const mat=new THREE.MeshBasicMaterial({color:0xff8a55,transparent:true,opacity:.07,depthWrite:false,side:THREE.DoubleSide});mat.userData.arenaLocal=true;
  [-2.4,0,2.4].forEach(x=>{const beam=new THREE.Mesh(new THREE.ConeGeometry(.72,3.1,24,1,true),mat);beam.position.set(x,3.25,-.8);beam.rotation.x=Math.PI;g.add(beam);});return g;
 }
 
@@ -322,9 +322,10 @@ export function buildArenaScene(scene, materials, profile, hotspots = []) {
 
   function dispose() {
     const geometries = new Set();
-    root.traverse((object) => { if (object.geometry) geometries.add(object.geometry); });
+    const localMaterials = new Set([hitMatInvisible]);
+    root.traverse((object) => { if (object.geometry) geometries.add(object.geometry); if (object.material?.userData?.arenaLocal) localMaterials.add(object.material); });
     geometries.forEach((geometry) => geometry.dispose());
-    hitMatInvisible.dispose();
+    localMaterials.forEach((material) => material.dispose());
   }
 
   return {
