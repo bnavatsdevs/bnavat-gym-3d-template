@@ -255,7 +255,8 @@ function buildArchitecture(materials) {
   const g=new THREE.Group();
   addBox(g,materials.wallConcrete,[14,2.65,.22],[0,1.32,-5.95]);addBox(g,materials.wallConcrete,[14,2.65,.22],[0,1.32,5.95]);
   addBox(g,materials.wallConcrete,[.22,2.65,12],[-6.95,1.32,0]);addBox(g,materials.wallConcrete,[.22,2.65,12],[6.95,1.32,0]);
-  [-6.4,-3.2,0,3.2,6.4].forEach(x=>[-5.65,5.65].forEach(z=>{addBox(g,materials.rackSteel,[.22,2.8,.22],[x,1.4,z]);addBox(g,materials.brushedSteel,[.34,.07,.34],[x,2.78,z]);}));
+  [-6.4,-3.2,0,3.2,6.4].forEach(x=>{const z=-5.65;addBox(g,materials.rackSteel,[.22,2.8,.22],[x,1.4,z]);addBox(g,materials.brushedSteel,[.34,.07,.34],[x,2.78,z]);});
+  [-6.4,6.4].forEach(x=>[-2.8,0,2.8,5.65].forEach(z=>{addBox(g,materials.rackSteel,[.22,2.8,.22],[x,1.4,z]);addBox(g,materials.brushedSteel,[.34,.07,.34],[x,2.78,z]);}));
   [-4.4,-1.5,1.5,4.4].forEach(z=>{addBox(g,materials.rackSteel,[12.6,.055,.075],[0,3.25,z]);addBox(g,materials.ledBar,[10.8,.035,.11],[0,3.18,z]);});
   addBox(g,materials.bumperVolt,[.035,.012,3.1],[-3.45,.02,-1.65],{castShadow:false});addBox(g,materials.bumperVolt,[.035,.012,3.1],[3.45,.02,-1.65],{castShadow:false});
   addBox(g,materials.brushedSteel,[2.7,.012,.025],[-5.05,.022,-2.2],{castShadow:false});addBox(g,materials.brushedSteel,[2.9,.012,.025],[4.55,.022,-2.2],{castShadow:false});return g;
