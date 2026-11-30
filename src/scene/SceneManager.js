@@ -175,11 +175,18 @@ export class SceneManager {
       return;
     }
     this.rafId = requestAnimationFrame(this.loop);
-    const delta = this.clock.getDelta();
-    const elapsed = this.clock.elapsedTime;
-    this.arena.update(elapsed);
-    this.cameraRig.update(delta);
-    this.renderer.render(this.scene, this.camera);
+    try {
+      const delta = this.clock.getDelta();
+      const elapsed = this.clock.elapsedTime;
+      this.arena.update(elapsed);
+      this.cameraRig.update(delta);
+      this.renderer.render(this.scene, this.camera);
+    } catch (error) {
+      // A GPU/driver failure must not create an uncaught animation-loop error
+      // or interfere with the HTML experience and trial form.
+      console.warn('[BNAVAT] 3D render loop paused after a renderer error.', error);
+      this.stop();
+    }
   };
 
   dispose() {
