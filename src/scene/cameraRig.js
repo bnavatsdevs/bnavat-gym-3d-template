@@ -3,6 +3,9 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 export function createCameraRig(camera, domElement, presets = []) {
   const controls = new OrbitControls(camera, domElement);
+  const isPortrait = () => window.innerWidth <= 1024 && window.innerHeight > window.innerWidth;
+  if (isPortrait()) camera.fov = 76;
+  camera.updateProjectionMatrix();
   controls.enableDamping = true;
   controls.dampingFactor = 0.065;
   const isTouchViewport = () => window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 1024;
@@ -29,7 +32,6 @@ export function createCameraRig(camera, domElement, presets = []) {
   const desiredPos = new THREE.Vector3();
   const desiredTarget = new THREE.Vector3();
 
-  const isPortrait = () => window.innerWidth <= 1024 && window.innerHeight > window.innerWidth;
   const initialPreset = presets[0];
   if (initialPreset) {
     controls.target.set(...initialPreset.target);
