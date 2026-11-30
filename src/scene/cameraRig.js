@@ -4,7 +4,13 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 export function createCameraRig(camera, domElement, presets = []) {
   const controls = new OrbitControls(camera, domElement);
   controls.enableDamping = true;
-  controls.dampingFactor = 0.075;
+  controls.dampingFactor = 0.065;
+  const isTouchViewport = () => window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 1024;
+  controls.rotateSpeed = isTouchViewport() ? 0.72 : 0.9;
+  controls.zoomSpeed = isTouchViewport() ? 0.82 : 1;
+  // OrbitControls sets touch-action:none internally; restore vertical page
+  // panning so the browser scrolls naturally unless a horizontal drag rotates.
+  domElement.style.touchAction = 'pan-y';
   controls.minDistance = 3.2;
   controls.maxDistance = 22;
   controls.maxPolarAngle = Math.PI * 0.485;
