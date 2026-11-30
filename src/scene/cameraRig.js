@@ -79,8 +79,8 @@ export function createCameraRig(camera, domElement, presets = []) {
     // Clamp camera within safe arena floor & radius bounds
     camera.position.y = Math.max(0.45, Math.min(6.2, camera.position.y));
     const horizontalDist = Math.hypot(camera.position.x, camera.position.z);
-    if (horizontalDist > 12.0) {
-      const ratio = 12.0 / horizontalDist;
+    if (horizontalDist > 16.5) {
+      const ratio = 16.5 / horizontalDist;
       camera.position.x *= ratio;
       camera.position.z *= ratio;
     }
