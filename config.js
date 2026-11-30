@@ -22,10 +22,10 @@ export const CONFIG = {
     eyebrow: 'PERFORMANCE STRENGTH CLUB',
     headline: 'Built for Raw Performance.',
     subline:
-      'Calibrated Olympic platforms, structured coaching blocks, and recovery suites in one disciplined space.',
+      'Train across dedicated lifting platforms, a full power rack, bench press, cable stations, dumbbells and conditioning equipment.',
     primaryCta: 'Claim 3-Day Trial',
     secondaryCta: 'View Memberships',
-    hotspotHint: 'Click 3D markers to inspect arena zones',
+    hotspotHint: 'Select a glowing marker to explore each training zone',
   },
   coach: {
     monogram: 'VR',
@@ -44,20 +44,20 @@ export const CONFIG = {
     {
       id: 'platform',
       label: 'Lifting Platform',
-      position: [4.2, 2.45, 5.2],
-      target: [0, 1.05, 0],
+      position: [8.8, 6.2, 10.2],
+      target: [0, 0.85, 0],
     },
     {
       id: 'rack',
       label: 'Power Rack',
-      position: [2.35, 1.85, 2.65],
-      target: [0, 1.35, -0.25],
+      position: [5.4, 3.2, 6.2],
+      target: [0, 1.05, -0.25],
     },
     {
       id: 'overview',
       label: 'Arena Overview',
-      position: [6.8, 4.3, 7.4],
-      target: [0, 1.0, -0.2],
+      position: [9.8, 7.2, 11.4],
+      target: [0, 0.9, 0],
     },
   ],
   hotspots: [
@@ -65,8 +65,8 @@ export const CONFIG = {
       id: 'olympic-strength',
       code: '01 / STRENGTH',
       title: '01. Olympic Strength Zone',
-      position: [-0.85, 1.32, 0.35],
-      cameraPosition: [2.6, 2.05, 3.15],
+      position: [-0.25, 1.45, -0.45],
+      cameraPosition: [5.4, 3.2, 6.2],
       cameraTarget: [-0.35, 1.15, 0.1],
       summary:
         'Competition-spec power racks, knurled Olympic barbells, calibrated bumper sets, and shock-absorbing lifting decks.',
@@ -80,8 +80,8 @@ export const CONFIG = {
       id: 'conditioning-turf',
       code: '02 / CONDITIONING',
       title: '02. Conditioning & Turf',
-      position: [1.55, 0.72, 1.25],
-      cameraPosition: [4.6, 2.3, 4.4],
+      position: [2.45, 0.8, 1.45],
+      cameraPosition: [6.6, 3.8, 7.5],
       cameraTarget: [1.1, 0.55, 0.85],
       summary:
         'High-density sled turf, ergometers, prowlers, and anaerobic intervals engineered for work capacity and speed.',
@@ -95,7 +95,7 @@ export const CONFIG = {
       id: 'recovery-sauna',
       code: '03 / RECOVERY',
       title: '03. Recovery & Sauna',
-      position: [-1.75, 0.65, -1.35],
+      position: [-2.6, 1.0, 0.3],
       cameraPosition: [-3.9, 2.2, 2.9],
       cameraTarget: [-1.1, 0.65, -0.8],
       summary:
