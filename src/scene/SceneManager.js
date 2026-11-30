@@ -123,12 +123,13 @@ export class SceneManager {
   };
 
   handlePointerCancel = () => {
-    this.pointerDownPos = { x: Number.NaN, y: Number.NaN };
+    this.pointerDownPos = null;
   };
 
   handlePointerUp = (e) => {
-    if (this.contextLost) return;
+    if (this.contextLost || !this.pointerDownPos) return;
     const dist = Math.hypot(e.clientX - this.pointerDownPos.x, e.clientY - this.pointerDownPos.y);
+    this.pointerDownPos = null;
     if (dist > 6) return;
 
     const rect = this.canvas.getBoundingClientRect();
