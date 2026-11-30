@@ -5,10 +5,13 @@ import { buildArenaScene } from './buildArena.js';
 import { createCameraRig } from './cameraRig.js';
 
 export class SceneManager {
-  constructor(canvas, config, onHotspotSelect) {
+  constructor(canvas, config, onHotspotSelect, options = {}) {
     this.canvas = canvas;
     this.config = config;
     this.onHotspotSelect = onHotspotSelect;
+    this.onReady = typeof options.onReady === 'function' ? options.onReady : null;
+    this.hasRenderedIntro = false;
+    this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.profile = getDeviceProfile();
 
     this.scene = new THREE.Scene();
@@ -159,6 +162,19 @@ export class SceneManager {
 
   start() {
     if (this.rafId || this.contextLost) return;
+    if (this.reducedMotion) {
+      // Respect reduced motion while still presenting a fully rendered static arena.
+      try {
+        this.renderer.render(this.scene, this.camera);
+        if (!this.hasRenderedIntro) {
+          this.hasRenderedIntro = true;
+          this.onReady?.();
+        }
+      } catch (error) {
+        console.warn('[BNAVAT] Static arena render failed.', error);
+      }
+      return;
+    }
     this.loop();
   }
 
@@ -181,6 +197,10 @@ export class SceneManager {
       this.arena.update(elapsed);
       this.cameraRig.update(delta);
       this.renderer.render(this.scene, this.camera);
+      if (!this.hasRenderedIntro) {
+        this.hasRenderedIntro = true;
+        this.onReady?.();
+      }
     } catch (error) {
       // A GPU/driver failure must not create an uncaught animation-loop error
       // or interfere with the HTML experience and trial form.
