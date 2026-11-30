@@ -48,6 +48,7 @@ function initializeArena() {
   }
   import('./scene/SceneManager.js').then(({ SceneManager }) => {
     try {
+      setProgress(72);
       sceneManager = new SceneManager(
         canvas,
         CONFIG,
