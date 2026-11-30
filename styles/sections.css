@@ -1064,3 +1064,10 @@
 .coach-card{padding:.55rem .7rem}.coach-badge-row{font-size:.62rem}.arena-stage{height:clamp(340px,52svh,480px);min-height:340px;border-radius:14px}
 .metrics-bar{grid-template-columns:repeat(4,minmax(0,1fr))}.metric-item{gap:.2rem}
 }
+
+
+/* Intro-stage visibility contract: canvas always has a painted, measurable box. */
+.arena-stage{min-height:480px}
+.hero-canvas{display:block!important;visibility:visible!important;opacity:1!important;min-width:100%;min-height:100%}
+@media(max-width:1024px){.arena-stage{min-height:340px}.hero-watermark{display:none!important}}
+@media(min-width:1025px){.arena-stage{min-height:100svh}.hero-watermark{left:67%;opacity:.7}}
