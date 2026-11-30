@@ -201,7 +201,7 @@ export class SceneManager {
     try {
       const delta = this.clock.getDelta();
       const elapsed = this.clock.elapsedTime;
-      this.arena.update(elapsed);
+      this.arena.update(elapsed, delta);
       this.cameraRig.update(delta);
       this.renderer.render(this.scene, this.camera);
       if (!this.hasRenderedIntro) {
