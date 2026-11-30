@@ -32,8 +32,8 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Bebas+Neue&family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Bebas+Neue&family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
     <link rel="stylesheet" href="./styles/tokens.css" />
     <link rel="stylesheet" href="./styles/base.css" />
     <link rel="stylesheet" href="./styles/sections.css" />
@@ -72,7 +72,7 @@
       <!-- Editorial hero + isolated interactive arena stage -->
       <section id="hero" class="hero-section" aria-label="Interactive 3D Strength Arena">
         <div class="hero-editorial">
-          <div class="hero-copy">
+          <div class="hero-copy" id="hero-copy">
             <p id="hero-eyebrow" class="hero-eyebrow">PERFORMANCE STRENGTH CLUB</p>
             <h1 id="hero-headline" class="hero-headline">Built for Raw Performance.</h1>
             <p id="hero-subline" class="hero-subline">Calibrated Olympic platforms, structured coaching blocks, and recovery suites in one disciplined space.</p>
@@ -85,7 +85,7 @@
           </aside>
         </div>
         <div class="arena-stage" aria-label="Interactive 3D gym arena viewport">
-          <canvas id="hero-canvas" class="hero-canvas"></canvas><div class="hero-vignette" aria-hidden="true"></div><div id="hero-watermark" class="hero-watermark" aria-hidden="true">STRENGTH</div>
+          <canvas id="hero-canvas" class="hero-canvas" aria-label="Drag to rotate the interactive gym arena"></canvas><div class="hero-vignette" aria-hidden="true"></div><div id="hero-watermark" class="hero-watermark" aria-hidden="true">STRENGTH</div>
           <div id="context-lost-banner" class="context-lost-banner hidden" role="alert"><span>WebGL rendering context paused.</span><button type="button" id="restore-context-btn" class="btn-ghost-sm">Restore Arena</button></div>
         </div>
         <div class="hero-controls">
