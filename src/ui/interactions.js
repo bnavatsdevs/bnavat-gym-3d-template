@@ -9,6 +9,7 @@ function getTodayIsoDate() {
 
 export function initInteractions(config, sceneManager) {
   let activeHotspot = null;
+  let activeSceneManager = sceneManager;
 
   const drawer = document.getElementById('hotspot-drawer');
   const drawerCode = document.getElementById('drawer-code');
@@ -67,8 +68,8 @@ export function initInteractions(config, sceneManager) {
       cameraPresetsEl.querySelectorAll('.cam-btn').forEach((el) => {
         el.classList.toggle('is-active', el === btn);
       });
-      if (sceneManager) {
-        sceneManager.focusCameraPreset(presetId);
+      if (activeSceneManager) {
+        activeSceneManager.focusCameraPreset(presetId);
       }
     });
   }
@@ -134,6 +135,7 @@ export function initInteractions(config, sceneManager) {
   return {
     openHotspotDrawer,
     closeHotspotDrawer,
+    setSceneManager(manager) { activeSceneManager = manager; },
   };
 }
 
