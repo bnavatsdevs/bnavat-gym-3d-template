@@ -59,6 +59,18 @@ export const CONFIG = {
       position: [9.8, 7.2, 11.4],
       target: [0, 0.9, 0],
     },
+    {
+      id: 'bench',
+      label: 'Bench Press',
+      position: [-0.2, 3.1, 6.6],
+      target: [-2.3, 1.0, 0.1],
+    },
+    {
+      id: 'cable',
+      label: 'Cable & Engine',
+      position: [7.1, 3.8, 5.2],
+      target: [2.6, 1.1, -1.0],
+    },
   ],
   hotspots: [
     {
@@ -92,19 +104,14 @@ export const CONFIG = {
       ],
     },
     {
-      id: 'recovery-sauna',
-      code: '03 / RECOVERY',
-      title: '03. Recovery & Sauna',
-      position: [-2.6, 1.0, 0.3],
-      cameraPosition: [-3.9, 2.2, 2.9],
-      cameraTarget: [-1.1, 0.65, -0.8],
-      summary:
-        'Dedicated mobility floor, contrast hydro-recovery access, and thermal sauna sessions to accelerate nervous-system reset.',
-      specs: [
-        'Finnish dry sauna & cold plunge access',
-        'Guided joint prep & tissue release',
-        'Weekly readiness & recovery check-ins',
-      ],
+      id: 'dumbbell-rack',
+      code: '03 / DUMBBELLS',
+      title: '03. Dumbbell Rack',
+      position: [1.55, 1.0, 1.05],
+      cameraPosition: [6.2, 3.4, 6.0],
+      cameraTarget: [1.55, 0.75, 1.05],
+      summary: 'A graduated dumbbell run on a stable two-tier steel rack, with brushed handles and clearly staged free weights.',
+      specs: ['Graduated pairs for progressive loading', 'Two-tier heavy steel storage', 'Open access for accessory and unilateral work'],
     },
   ],
     {
