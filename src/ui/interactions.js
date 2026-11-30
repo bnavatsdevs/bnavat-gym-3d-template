@@ -120,7 +120,7 @@ export function initInteractions(config, sceneManager) {
       const payload = {
         memberName: formData.get('memberName') || 'Guest Athlete',
         startDate: formData.get('startDate') || getTodayIsoDate(),
-        fitnessGoal: formData.get('fitnessGoal') || 'Strength & Hypertrophy',
+        fitnessGoal: formData.get('fitnessGoal') || 'Strength & Muscle',
         preferredSlot: formData.get('preferredSlot') || 'Morning',
       };
       const waUrl = buildWhatsAppUrl(
