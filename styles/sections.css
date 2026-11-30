@@ -1071,3 +1071,127 @@
 .hero-canvas{display:block!important;visibility:visible!important;opacity:1!important;min-width:100%;min-height:100%}
 @media(max-width:1024px){.arena-stage{min-height:340px}.hero-watermark{display:none!important}}
 @media(min-width:1025px){.arena-stage{min-height:100svh}.hero-watermark{left:67%;opacity:.7}}
+
+
+/* BNAVAT INTRO COMPOSITION — readable copy first, full arena always visible. */
+.hero-section {
+  isolation: isolate;
+}
+.hero-editorial {
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+  top: max(clamp(7rem, 15vh, 10rem), calc(env(safe-area-inset-top) + 5.75rem));
+  width: min(540px, 46vw);
+  gap: clamp(.85rem, 1.5vw, 1.2rem);
+}
+.hero-copy {
+  width: 100%;
+  padding: clamp(.35rem, 1.2vw, .85rem);
+  border-radius: 1rem;
+  background: linear-gradient(110deg, rgba(11,12,14,.76), rgba(11,12,14,.36) 78%, transparent);
+  text-shadow: 0 2px 18px rgba(0,0,0,.42);
+}
+.hero-eyebrow {
+  display: block;
+  color: var(--accent-volt);
+  font-family: var(--font-utility);
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+.hero-headline {
+  display: block;
+  max-width: 10.5ch;
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 5.8vw, 5.65rem);
+  font-weight: 700;
+  line-height: .96;
+  letter-spacing: -.012em;
+  text-wrap: balance;
+  color: var(--text-light);
+}
+.hero-subline {
+  display: block;
+  max-width: 39ch;
+  color: rgba(245,246,248,.9);
+  font-size: clamp(.9rem, 1.15vw, 1rem);
+  line-height: 1.5;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+}
+.hero-actions a {
+  min-height: 2.9rem;
+  white-space: normal;
+}
+.hero-watermark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: .035em;
+  -webkit-text-stroke: 1px rgba(232,234,237,.035);
+}
+.brand-mark, #nav-brand-text, .nav-cta, .section-title-light, .section-title-dark,
+.footer-wordmark, .footer-credit {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.arena-stage { touch-action: pan-y; }
+.hero-canvas {
+  touch-action: pan-y !important;
+  overscroll-behavior: contain;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.cam-btn, .hero-actions a, .nav-cta, .drawer-close, .btn-volt, .btn-glass {
+  touch-action: manipulation;
+}
+
+@media (min-width: 1025px) {
+  .hero-editorial { left: max(2vw, calc((100vw - 1320px) / 2)); width: min(510px, 42vw); }
+  .hero-copy { padding: .9rem 1rem; }
+  .hero-watermark { left: 68%; }
+}
+@media (max-width: 1024px) {
+  .hero-section {
+    padding: max(6.4rem, calc(env(safe-area-inset-top) + 5.7rem)) clamp(1rem, 4vw, 2.5rem) max(1.1rem, env(safe-area-inset-bottom));
+    gap: 0;
+  }
+  .hero-editorial {
+    top: auto;
+    left: auto;
+    width: 100%;
+    max-width: 760px;
+    padding-inline: clamp(1rem, 4vw, 2.5rem);
+    margin: 0 auto 1rem;
+  }
+  .hero-copy {
+    padding: .25rem 0 .4rem;
+    background: linear-gradient(90deg, rgba(11,12,14,.5), transparent);
+  }
+  .hero-headline { max-width: 12ch; font-size: clamp(2.8rem, 8.5vw, 4.5rem); }
+  .hero-subline { max-width: 56ch; }
+  .arena-stage {
+    width: 100%;
+    min-height: clamp(330px, 48svh, 500px);
+    height: clamp(330px, 48svh, 500px);
+  }
+  .hero-controls, .metrics-bar { width: 100%; }
+}
+@media (max-width: 640px) {
+  .hero-section {
+    padding-inline: clamp(1rem, 4vw, 2.5rem);
+    padding-top: max(6.1rem, calc(env(safe-area-inset-top) + 5.4rem));
+  }
+  .hero-editorial { padding-inline: 0; margin-bottom: .85rem; }
+  .hero-copy { padding-inline: 0; }
+  .hero-headline { max-width: 11.5ch; font-size: clamp(2.65rem, 10.5vw, 3.65rem); }
+  .hero-subline { max-width: 38ch; font-size: .91rem; line-height: 1.45; }
+  .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .55rem; }
+  .hero-actions a { min-width: 0; padding: .78rem .55rem; font-size: .76rem; line-height: 1.2; }
+  .arena-stage { min-height: 330px; height: clamp(330px, 46svh, 440px); }
+}
+@media (max-width: 380px) {
+  .hero-actions { grid-template-columns: 1fr; }
+  .hero-actions a { width: 100%; }
+}
