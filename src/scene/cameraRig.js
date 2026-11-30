@@ -40,8 +40,7 @@ export function createCameraRig(camera, domElement, presets = []) {
       const direction = position.clone().sub(controls.target);
       direction.x *= 1.16; direction.z *= 1.16; direction.y += 0.35;
       position.copy(controls.target).add(direction);
-    } else {
-      // Keep the arena equipment in the open center-right desktop viewport.
+    } else if (initialPreset.id !== 'overview') {
       controls.target.x -= 1.3;
       position.x -= 1.3;
     }
@@ -92,10 +91,10 @@ export function createCameraRig(camera, domElement, presets = []) {
     }
 
     // Clamp camera within safe arena floor & radius bounds
-    camera.position.y = Math.max(0.45, Math.min(6.2, camera.position.y));
+    camera.position.y = Math.max(0.45, Math.min(12.5, camera.position.y));
     const horizontalDist = Math.hypot(camera.position.x, camera.position.z);
-    if (horizontalDist > 16.5) {
-      const ratio = 16.5 / horizontalDist;
+    if (horizontalDist > 20.8) {
+      const ratio = 20.8 / horizontalDist;
       camera.position.x *= ratio;
       camera.position.z *= ratio;
     }
