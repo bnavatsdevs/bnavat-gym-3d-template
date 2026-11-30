@@ -23,6 +23,7 @@ export function hydrateDom(config) {
 
   setText('preloader-brand', config.clubName);
   setText('nav-brand-text', config.clubName);
+  setText('footer-brand-text', config.clubName);
   setText('hero-watermark', config.watermarkText);
   setText('hero-eyebrow', config.hero?.eyebrow);
   setText('hero-headline', config.hero?.headline);
