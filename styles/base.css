@@ -188,3 +188,6 @@ button {
 /* Brand typography and resilient geometric fallbacks */
 h1, h2, h3, .brand-mark, .nav-cta, .footer-wordmark { font-family: var(--font-display); }
 ::selection { background: var(--accent-volt); color: #fff; }
+
+/* HTML-first reveal: WebGL is progressive enhancement, never a blocking curtain. */
+#preloader{display:none!important}
