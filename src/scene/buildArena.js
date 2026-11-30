@@ -250,13 +250,15 @@ export function buildArenaScene(scene, materials, profile, hotspots = []) {
 
   const powerRack = buildPowerRack(materials);
   const barbell = buildOlympicBarbell(materials);
+  const deadliftBarbell = buildOlympicBarbell(materials);
+  deadliftBarbell.position.set(0, 0.31, 0.55);
   const dumbbellRack = buildDumbbellRack(materials);
   const overheadLights = buildOverheadLights(materials);
   const benchPress = buildBenchPress(materials);
   const cableCrossover = buildCableCrossover(materials);
   const conditioningZone = buildConditioningZone(materials);
   const lightBeams = buildLightBeams();
-  root.add(powerRack, barbell, dumbbellRack, overheadLights, benchPress, cableCrossover, conditioningZone, lightBeams);
+  root.add(powerRack, barbell, deadliftBarbell, dumbbellRack, overheadLights, benchPress, cableCrossover, conditioningZone, lightBeams);
 
   // Subtle rising chalk/energy motes
   const moteGeo = new THREE.OctahedronGeometry(0.016, 0);
