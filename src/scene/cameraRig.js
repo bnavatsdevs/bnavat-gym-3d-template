@@ -32,6 +32,10 @@ export function createCameraRig(camera, domElement, presets = []) {
       const direction = position.clone().sub(controls.target);
       direction.x *= 1.16; direction.z *= 1.16; direction.y += 0.35;
       position.copy(controls.target).add(direction);
+    } else {
+      // Keep the arena equipment in the open center-right desktop viewport.
+      controls.target.x -= 1.3;
+      position.x -= 1.3;
     }
     camera.position.copy(position);
     controls.update();
@@ -57,6 +61,9 @@ export function createCameraRig(camera, domElement, presets = []) {
       const direction = desiredPos.clone().sub(desiredTarget);
       direction.x *= 1.16; direction.z *= 1.16; direction.y += 0.35;
       desiredPos.copy(desiredTarget).add(direction);
+    } else {
+      desiredTarget.x -= 1.3;
+      desiredPos.x -= 1.3;
     }
     transitionActive = true;
   }
