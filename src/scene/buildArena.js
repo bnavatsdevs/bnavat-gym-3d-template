@@ -271,6 +271,18 @@ function buildWalker(materials,index) {
     const leg=new THREE.Group();leg.position.set(side*.105,.83,0);const thigh=new THREE.Mesh(new THREE.CylinderGeometry(.075,.06,.43,10),index%2?light:dark);thigh.position.y=-.22;leg.add(thigh);const shoe=new THREE.Mesh(new THREE.BoxGeometry(.14,.075,.25),dark);shoe.position.set(0,-.45,.055);leg.add(shoe);actor.add(leg);limbs.push({pivot:leg,phase:side*Math.PI+Math.PI});});
   actor.userData.walkLimbs=limbs;return actor;
 }
+
+function buildPlateTree(materials) {
+  const g=new THREE.Group();g.position.set(-1.9,0,-1.75);
+  addBox(g,materials.rackSteel,[.78,.08,.78],[0,.04,0]);
+  const post=new THREE.Mesh(new THREE.CylinderGeometry(.055,.07,1.65,16),materials.rackSteel);post.position.y=.86;post.castShadow=true;g.add(post);
+  [.48,1.08].forEach((y,row)=>{
+    const peg=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.72,12),materials.brushedSteel);peg.rotation.x=Math.PI/2;peg.position.set(0,y,.28);g.add(peg);
+    for(let i=0;i<4;i++){const plate=new THREE.Mesh(new THREE.CylinderGeometry(.205,.205,.052,32),i%2===0?materials.bumperVolt:materials.bumperBlack);plate.rotation.x=Math.PI/2;plate.position.set(0,y,.13+i*.058);plate.castShadow=true;g.add(plate);}
+  });
+  return g;
+}
+
 function buildWalkers(root,materials) {
   const route=[[-4.15,-2.35],[-2.1,-4.65],[1.8,-4.65],[4.9,-2.2],[4.8,1.45],[2.2,3.15],[-2.8,3.15],[-4.55,.65]].map(([x,z])=>new THREE.Vector3(x,0,z));
   const walkers=[];for(let i=0;i<4;i++){const actor=buildWalker(materials,i);actor.scale.setScalar(i===0?.94:.88);root.add(actor);walkers.push({actor,routeIndex:i*2,progress:i*.19,speed:.22+i*.018});}
@@ -321,6 +333,8 @@ export function buildArenaScene(scene, materials, profile, hotspots = []) {
   const conditioningZone = buildConditioningZone(materials);
   const lightBeams = buildLightBeams();
   root.add(powerRack, secondaryRack, barbell, deadliftBarbell, dumbbellRack, overheadLights, benchPress, cableCrossover, conditioningZone, lightBeams);
+  const plateTree=buildPlateTree(materials);
+  root.add(plateTree);
   const pedestrianSystem=buildWalkers(root,materials);
 
   // Subtle rising chalk/energy motes
