@@ -41,36 +41,11 @@ export const CONFIG = {
     { value: '05:30 – 23:00', label: 'Daily Floor Hours' },
   ],
   cameraPresets: [
-    {
-      id: 'platform',
-      label: 'Lifting Platform',
-      position: [8.8, 6.2, 10.2],
-      target: [0, 0.85, 0],
-    },
-    {
-      id: 'rack',
-      label: 'Power Rack',
-      position: [5.4, 3.2, 6.2],
-      target: [0, 1.05, -0.25],
-    },
-    {
-      id: 'overview',
-      label: 'Arena Overview',
-      position: [9.8, 7.2, 11.4],
-      target: [0, 0.9, 0],
-    },
-    {
-      id: 'bench',
-      label: 'Bench Press',
-      position: [-0.2, 3.1, 6.6],
-      target: [-2.3, 1.0, 0.1],
-    },
-    {
-      id: 'cable',
-      label: 'Cable & Engine',
-      position: [7.1, 3.8, 5.2],
-      target: [2.6, 1.1, -1.0],
-    },
+    { id: 'platform', label: 'Lifting Platform', position: [9.2, 6.6, 11.0], target: [0, 0.85, 0] },
+    { id: 'rack', label: 'Power Rack', position: [6.1, 4.0, 7.1], target: [0, 1.05, -0.25] },
+    { id: 'overview', label: 'Arena Overview', position: [10.8, 7.5, 12.6], target: [0, 0.9, 0] },
+    { id: 'bench', label: 'Bench Press', position: [-0.2, 3.8, 7.6], target: [-2.3, 1.0, 0.1] },
+    { id: 'cable', label: 'Cable & Engine', position: [8.0, 4.5, 6.2], target: [2.6, 1.1, -1.0] },
   ],
   hotspots: [
     {
