@@ -77,7 +77,7 @@ export class SceneManager {
     const width = Math.max(1, this.canvas.clientWidth || window.innerWidth);
     const height = Math.max(1, this.canvas.clientHeight || window.innerHeight);
     this.camera.aspect = width / height;
-    this.camera.fov = width <= 1024 && height > width ? 68 : 48;
+    this.camera.fov = width <= 1024 && height > width ? 74 : 48;
     this.camera.updateProjectionMatrix();
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.profile.maxDpr));
     this.renderer.setSize(width, height, false);
