@@ -1,48 +1,28 @@
 import * as THREE from 'three';
 
 function createRubberTexture(voltHex = '#FF5A1F') {
+  const size = 256;
   const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 512;
-  const ctx = canvas.getContext('2d');
-
-  ctx.fillStyle = '#14161a';
-  ctx.fillRect(0, 0, 512, 512);
-
+  canvas.width = size; canvas.height = size;
+  const ctx = canvas.getContext('2d', { alpha: false });
+  const image = ctx.createImageData(size, size);
+  const pixels = image.data;
+  const volt = Number.parseInt(voltHex.replace('#', ''), 16);
+  const vr = (volt >> 16) & 255, vg = (volt >> 8) & 255, vb = volt & 255;
   let seed = 4219;
-  const rand = () => {
-    seed = (seed * 1664525 + 1013904223) % 4294967296;
-    return seed / 4294967296;
-  };
-
-  for (let i = 0; i < 6500; i += 1) {
-    const x = Math.floor(rand() * 512);
-    const y = Math.floor(rand() * 512);
-    const r = rand();
-    if (r > 0.965) {
-      ctx.fillStyle = voltHex;
-      ctx.fillRect(x, y, 2, 2);
-    } else if (r > 0.5) {
-      ctx.fillStyle = 'rgba(255,255,255,0.035)';
-      ctx.fillRect(x, y, 2, 2);
-    } else {
-      ctx.fillStyle = 'rgba(0,0,0,0.25)';
-      ctx.fillRect(x, y, 2, 2);
-    }
+  const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  for (let i = 0; i < size * size; i += 1) {
+    const n = rand(), offset = i * 4;
+    if (n > 0.994) { pixels[offset] = vr; pixels[offset + 1] = vg; pixels[offset + 2] = vb; }
+    else { const shade = n > 0.5 ? 24 + Math.floor(rand() * 8) : 12 + Math.floor(rand() * 8); pixels[offset] = shade; pixels[offset + 1] = shade + 1; pixels[offset + 2] = shade + 3; }
+    pixels[offset + 3] = 255;
   }
-
-  ctx.strokeStyle = 'rgba(232, 234, 237, 0.08)';
-  ctx.lineWidth = 2;
-  ctx.strokeRect(8, 8, 496, 496);
-
+  ctx.putImageData(image, 0, 0);
+  ctx.strokeStyle = 'rgba(232,234,237,0.08)'; ctx.lineWidth = 1; ctx.strokeRect(4, 4, size - 8, size - 8);
   const tex = new THREE.CanvasTexture(canvas);
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(3, 3);
-  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(3, 3); tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
-
 export function createArenaMaterials(theme = {}) {
   const voltColor = theme.voltAccent || '#FF5A1F';
   const steelColor = theme.steelAccent || '#E8EAED';
