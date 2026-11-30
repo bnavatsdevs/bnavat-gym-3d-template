@@ -122,6 +122,10 @@ export class SceneManager {
     this.pointerDownPos = { x: e.clientX, y: e.clientY };
   };
 
+  handlePointerCancel = () => {
+    this.pointerDownPos = { x: Number.NaN, y: Number.NaN };
+  };
+
   handlePointerUp = (e) => {
     if (this.contextLost) return;
     const dist = Math.hypot(e.clientX - this.pointerDownPos.x, e.clientY - this.pointerDownPos.y);
@@ -152,8 +156,10 @@ export class SceneManager {
     document.addEventListener('visibilitychange', this.handleVisibilityChange);
     this.canvas.addEventListener('webglcontextlost', this.handleContextLost, false);
     this.canvas.addEventListener('webglcontextrestored', this.handleContextRestored, false);
-    this.canvas.addEventListener('pointerdown', this.handlePointerDown);
-    this.canvas.addEventListener('pointerup', this.handlePointerUp);
+    this.canvas.style.touchAction = 'pan-y';
+    this.canvas.addEventListener('pointerdown', this.handlePointerDown, { passive: true });
+    this.canvas.addEventListener('pointerup', this.handlePointerUp, { passive: true });
+    this.canvas.addEventListener('pointercancel', this.handlePointerCancel, { passive: true });
   }
 
   focusCameraPreset(presetId) {
@@ -217,6 +223,7 @@ export class SceneManager {
     this.canvas.removeEventListener('webglcontextrestored', this.handleContextRestored);
     this.canvas.removeEventListener('pointerdown', this.handlePointerDown);
     this.canvas.removeEventListener('pointerup', this.handlePointerUp);
+    this.canvas.removeEventListener('pointercancel', this.handlePointerCancel);
     this.cameraRig.dispose();
     this.arena.dispose();
     this.materials.dispose();
