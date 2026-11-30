@@ -18,7 +18,7 @@ export class SceneManager {
     const width = Math.max(1, canvas.clientWidth || window.innerWidth);
     const height = Math.max(1, canvas.clientHeight || window.innerHeight);
 
-    this.camera = new THREE.PerspectiveCamera(44, width / height, 0.1, 60);
+    this.camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 80);
 
     this.renderer = new THREE.WebGLRenderer({
       canvas,
@@ -55,12 +55,12 @@ export class SceneManager {
   setupLighting() {
     // 1. Key Light: warm-white overhead directional light with soft PCF shadows
     const keyLight = new THREE.DirectionalLight(0xfff1e0, 2.75);
-    keyLight.position.set(3.6, 6.2, 4.1);
+    keyLight.position.set(2.5, 8.5, 5.5);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(this.profile.shadowMapSize, this.profile.shadowMapSize);
     keyLight.shadow.camera.near = 1;
     keyLight.shadow.camera.far = 18;
-    const d = 4.5;
+    const d = 7;
     keyLight.shadow.camera.left = -d;
     keyLight.shadow.camera.right = d;
     keyLight.shadow.camera.top = d;
@@ -69,7 +69,7 @@ export class SceneManager {
     this.scene.add(keyLight);
 
     // 2. Fill Light: cool slate hemisphere fill
-    const hemiFill = new THREE.HemisphereLight(0x7c93b0, 0x111214, 0.95);
+    const hemiFill = new THREE.HemisphereLight(0x9aabc2, 0x111214, 1.25);
     this.scene.add(hemiFill);
 
     // 3. Rim Light: sharp volt-orange architectural rim light
