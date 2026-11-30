@@ -96,7 +96,7 @@ export function hydrateDom(config) {
   const activeCategory = config.programCategories?.[0]?.id || 'strength';
   renderPrograms(config, activeCategory);
 
-  // 3-Tier Transparent INR Membership Cards
+  // Three clear membership options with transparent rupee pricing
   const membershipGrid = document.getElementById('membership-grid');
   if (membershipGrid && Array.isArray(config.memberships)) {
     membershipGrid.innerHTML = config.memberships
@@ -208,7 +208,7 @@ export function hydrateDom(config) {
   }
 
   // Footer & BNAVAT Attribution
-  setText('footer-copy', `© 2026 ${config.clubName} Performance Club. All rights reserved.`);
+  setText('footer-copy', `© 2026 ${config.clubName} Performance Club. All rights reserved. All prices in ₹. Zero joining fees.`);
   const creditEl = document.getElementById('bnavat-credit');
   if (creditEl) {
     creditEl.textContent = config.attributionText || 'Digital Architecture by BNAVAT';
