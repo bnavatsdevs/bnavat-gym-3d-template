@@ -72,6 +72,10 @@ export function createArenaMaterials(theme = {}) {
     metalness: 0.1,
   });
 
+  const ceramic = new THREE.MeshStandardMaterial({ color: steelColor, roughness: 0.78, metalness: 0.08 });
+  const wallConcrete = new THREE.MeshStandardMaterial({ color: 0x252a31, roughness: 0.88, metalness: 0.08 });
+  const turfGreen = new THREE.MeshStandardMaterial({ color: 0x182d28, roughness: 0.96, metalness: 0.02 });
+
   const voltBeacon = new THREE.MeshStandardMaterial({
     color: voltColor,
     emissive: new THREE.Color(voltColor),
@@ -89,6 +93,9 @@ export function createArenaMaterials(theme = {}) {
     bumperVolt,
     ledBar,
     voltBeacon,
+    ceramic,
+    wallConcrete,
+    turfGreen,
     dispose() {
       rubberTex.dispose();
       [
@@ -100,6 +107,9 @@ export function createArenaMaterials(theme = {}) {
         bumperVolt,
         ledBar,
         voltBeacon,
+        ceramic,
+        wallConcrete,
+        turfGreen,
       ].forEach((m) => m.dispose());
     },
   };
