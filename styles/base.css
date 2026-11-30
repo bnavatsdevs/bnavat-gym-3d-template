@@ -1,230 +1,59 @@
 *,
 *::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
+*::after { box-sizing: border-box; margin: 0; padding: 0; }
 html {
-  scroll-behavior: smooth;
-  font-size: 16px;
-  background-color: var(--bg-obsidian);
-  color: var(--text-light);
-  font-family: var(--font-body);
-  -webkit-font-smoothing: antialiased;
+  min-width: 320px; scroll-behavior: smooth; font-size: 16px;
+  background: var(--bg-obsidian); color: var(--text-light);
+  font-family: var(--font-body); -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
+body { min-height: 100vh; overflow-x: clip; background: var(--bg-obsidian); color: var(--text-light); }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; touch-action: manipulation; }
+input, select, textarea { touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--accent-volt); outline-offset: 3px; }
+::selection { background: var(--accent-volt); color: #fff; }
+.hidden { display: none !important; }
+.container { width: min(var(--container-max), calc(100% - 2.5rem)); margin-inline: auto; }
 
-body {
-  min-height: 100vh;
-  overflow-x: clip;
-  background-color: var(--bg-obsidian);
-  color: var(--text-light);
+/* Fast, non-blocking progress indicator; HTML stays visible while WebGL loads. */
+.preloader {
+  position: fixed; inset: 0 0 auto; z-index: var(--z-preloader);
+  display: grid; place-items: start center;
+  min-height: 0; padding: max(5.25rem,calc(env(safe-area-inset-top) + 4.6rem)) 1rem 0;
+  background: transparent; pointer-events: none; opacity: 1; visibility: visible;
+  transition: opacity .38s ease, visibility .38s ease;
 }
-
-a {
-  color: inherit;
-  text-decoration: none;
+.preloader-inner {
+  width: min(220px,calc(100% - 2rem)); display: flex; flex-direction: column; gap: .42rem;
+  padding: .55rem .75rem; border: 1px solid rgba(232,234,237,.14); border-radius: 12px;
+  background: rgba(11,12,14,.76); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
 }
+.preloader-top { display: flex; align-items: baseline; justify-content: space-between; color: var(--accent-steel); font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; }
+.preloader-pct { color: var(--accent-volt); font-weight: 800; font-variant-numeric: tabular-nums; }
+.preloader-track { width: 100%; height: 2px; overflow: hidden; border-radius: 999px; background: rgba(255,255,255,.14); }
+.preloader-bar { width: 0%; height: 100%; background: var(--accent-volt); transition: width .16s ease-out; }
+.preloader.is-done { opacity: 0; visibility: hidden; }
 
-button,
-input,
-select {
-  font-family: inherit;
-  color: inherit;
+.btn-volt, .btn-glass {
+  display: inline-flex; min-height: 2.8rem; align-items: center; justify-content: center; gap: .5rem;
+  padding: .82rem 1.45rem; border-radius: var(--radius-pill); font-size: .92rem; font-weight: 700;
+  transition: background-color .2s ease,border-color .2s ease,color .2s ease,transform .2s ease;
   touch-action: manipulation;
 }
-
-button {
-  cursor: pointer;
-  background: none;
-  border: none;
-}
-
-:focus-visible {
-  outline: 2px solid var(--accent-volt);
-  outline-offset: 2px;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.container {
-  width: min(var(--container-max), calc(100% - 2.5rem));
-  margin-inline: auto;
-}
-
-/* Preloader */
-.preloader {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-preloader);
-  background: var(--bg-obsidian);
-  display: grid;
-  place-items: center;
-  transition: opacity 0.45s ease, visibility 0.45s ease;
-}
-
-.preloader.is-done {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.preloader-inner {
-  width: min(360px, calc(100% - 2.5rem));
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.preloader-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font-size: 0.8rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent-steel);
-}
-
-.preloader-pct {
-  color: var(--accent-volt);
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-}
-
-.preloader-track {
-  width: 100%;
-  height: 3px;
-  background: rgba(255, 255, 255, 0.12);
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.preloader-bar {
-  height: 100%;
-  width: 0%;
-  background: var(--accent-volt);
-  transition: width 0.16s ease-out;
-}
-
-/* Shared Buttons */
-.btn-volt {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.82rem 1.45rem;
-  border-radius: var(--radius-pill);
-  background: var(--accent-volt);
-  color: #ffffff;
-  font-weight: 600;
-  font-size: 0.92rem;
-  letter-spacing: -0.01em;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.btn-volt:hover {
-  background: var(--accent-volt-hover);
-  transform: translateY(-1px);
-}
-
+.btn-volt { background: var(--accent-volt); color: #fff; }
+.btn-volt:hover { background: var(--accent-volt-hover); transform: translateY(-1px); }
 .btn-glass {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.82rem 1.45rem;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid var(--border-dark);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  color: var(--accent-steel);
-  font-weight: 500;
-  font-size: 0.92rem;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  border: 1px solid var(--border-dark); background: rgba(255,255,255,.07); color: var(--accent-steel);
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
 }
-
-.btn-glass:hover {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.28);
-}
-
-.btn-ghost-sm {
-  padding: 0.45rem 0.9rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-dark);
-  background: rgba(255, 255, 255, 0.08);
-  font-size: 0.82rem;
-  font-weight: 500;
-}
-
-.btn-full {
-  width: 100%;
-}
-
-.btn-lg {
-  padding: 0.95rem 1.6rem;
-  font-size: 0.98rem;
-}
+.btn-glass:hover { border-color: rgba(232,234,237,.34); background: rgba(255,255,255,.12); }
+.btn-ghost-sm { padding: .45rem .9rem; border: 1px solid var(--border-dark); border-radius: var(--radius-pill); background: rgba(255,255,255,.08); font-size: .82rem; }
+.btn-full { width: 100%; }
+.btn-lg { min-height: 3.1rem; padding: .95rem 1.6rem; font-size: .98rem; }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+  html { scroll-behavior: auto; }
+  *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
-
-
-/* Brand typography and resilient geometric fallbacks */
-h1, h2, h3, .brand-mark, .nav-cta, .footer-wordmark { font-family: var(--font-display); }
-::selection { background: var(--accent-volt); color: #fff; }
-
-/* HTML-first reveal: WebGL is progressive enhancement, never a blocking curtain. */
-#preloader{
-  display:grid!important;
-  position:fixed;
-  inset:0 0 auto;
-  min-height:0;
-  height:auto;
-  padding:5.25rem 1rem 0;
-  background:transparent;
-  pointer-events:none;
-  place-items:start center;
-  opacity:1;
-  visibility:visible;
-  transition:opacity .38s ease,visibility .38s ease;
-}
-#preloader .preloader-inner{
-  width:min(220px,calc(100% - 2rem));
-  gap:.42rem;
-  padding:.55rem .75rem;
-  border:1px solid rgba(232,234,237,.12);
-  border-radius:12px;
-  background:rgba(11,12,14,.72);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-}
-#preloader .preloader-top{font-size:.62rem;letter-spacing:.12em}
-#preloader .preloader-track{height:2px}
-#preloader.is-done{opacity:0;visibility:hidden;pointer-events:none}
-
-
-
-/* Athletic display system: robust local fallbacks remain active when fonts are offline. */
-h1, h2, h3, .brand-mark, .nav-cta, .footer-wordmark, .footer-credit {
-  font-family: var(--font-display);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.015em;
-}
-.site-footer, .site-footer a, .site-footer p { text-rendering: optimizeLegibility; }

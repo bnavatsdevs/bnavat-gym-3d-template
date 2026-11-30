@@ -49,6 +49,9 @@ export class SceneManager {
   }
 
   setupLighting() {
+    this.lightingGroup = new THREE.Group();
+    this.lightingGroup.name = 'BNAVAT-Arena-Lighting';
+    this.scene.add(this.lightingGroup);
     const key = new THREE.DirectionalLight(0xfff1e3, 3.1);
     key.position.set(3.5, 8, 5.5);
     key.castShadow = true;
@@ -57,22 +60,22 @@ export class SceneManager {
     key.shadow.camera.left = -7; key.shadow.camera.right = 7;
     key.shadow.camera.top = 7; key.shadow.camera.bottom = -7;
     key.shadow.bias = -0.00035;
-    this.scene.add(key);
+    this.lightingGroup.add(key);
 
     const fill = new THREE.HemisphereLight(0xc7d4e5, 0x343238, 1.75);
-    this.scene.add(fill);
+    this.lightingGroup.add(fill);
     const softFill = new THREE.DirectionalLight(0xe1e8f2, 1.25);
     softFill.position.set(-5, 5, 3);
-    this.scene.add(softFill);
+    this.lightingGroup.add(softFill);
     const rim = new THREE.DirectionalLight(new THREE.Color(this.config.theme?.voltAccent || '#FF5A1F'), 1.65);
     rim.position.set(-3.5, 4.5, -5);
-    this.scene.add(rim);
+    this.lightingGroup.add(rim);
     const floorFill = new THREE.PointLight(0xffd6bd, 0.85, 13, 2);
     floorFill.position.set(0, 3.1, 0);
-    this.scene.add(floorFill);
+    this.lightingGroup.add(floorFill);
     // Soft perimeter pools keep reception and the rear cardio row legible.
     [[-3.1,2.55,-2.55],[3.1,2.55,-2.55],[-3.1,2.45,2.45],[3.1,2.45,2.45]].forEach(([x,y,z])=>{
-      const pool=new THREE.PointLight(0xe8edf5,.48,7.5,2);pool.position.set(x,y,z);this.scene.add(pool);
+      const pool=new THREE.PointLight(0xe8edf5,.48,7.5,2);pool.position.set(x,y,z);this.lightingGroup.add(pool);
     });
   }
 
@@ -81,7 +84,7 @@ export class SceneManager {
     const width = Math.max(1, this.canvas.clientWidth || window.innerWidth);
     const height = Math.max(1, this.canvas.clientHeight || window.innerHeight);
     this.camera.aspect = width / height;
-    this.camera.fov = width <= 1024 && height > width ? 74 : 48;
+    this.camera.fov = width <= 1024 && height > width ? 68 : 48;
     this.camera.updateProjectionMatrix();
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.profile.maxDpr));
     this.renderer.setSize(width, height, false);
@@ -164,6 +167,9 @@ export class SceneManager {
     this.canvas.removeEventListener('pointerdown', this.handlePointerDown);
     this.canvas.removeEventListener('pointerup', this.handlePointerUp);
     this.canvas.removeEventListener('pointercancel', this.handlePointerCancel);
-    this.cameraRig.dispose(); this.arena.dispose(); this.materials.dispose(); this.renderer.dispose();
+    this.cameraRig.dispose(); this.arena.dispose(); this.materials.dispose();
+    this.lightingGroup?.traverse(light => light.shadow?.map?.dispose());
+    this.scene.remove(this.lightingGroup);
+    this.renderer.dispose();
   }
 }

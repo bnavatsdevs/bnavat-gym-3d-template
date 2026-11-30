@@ -42,7 +42,7 @@ export const CONFIG = {
     { value: '05:30 – 23:00', label: 'Daily Floor Hours' },
   ],
   cameraPresets: [
-    { id: 'overview', label: 'Arena Overview', position: [5.6, 3.8, 6.2], target: [0.0, 0.85, -0.35] },
+    { id: 'overview', label: 'Arena Overview', position: [5.6, 4.8, 6.2], target: [0.0, 0.85, -0.35] },
     { id: 'platform', label: 'Deadlift Area', position: [3.8, 3.2, 4.2], target: [-1.5, 0.55, 0.1] },
     { id: 'rack', label: 'Strength Floor', position: [4.0, 3.5, 3.8], target: [0.55, 0.95, -0.55] },
     { id: 'bench', label: 'Bench Press', position: [4.2, 3.0, 2.8], target: [1.65, 0.75, -0.65] },

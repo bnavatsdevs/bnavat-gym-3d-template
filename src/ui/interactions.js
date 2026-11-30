@@ -109,8 +109,10 @@ export function initInteractions(config, sceneManager) {
 
   // Trial Pass Form Default Date & WhatsApp Builder
   const dateInput = document.getElementById('start-date');
-  if (dateInput && !dateInput.value) {
-    dateInput.value = getTodayIsoDate();
+  if (dateInput) {
+    const today = getTodayIsoDate();
+    dateInput.min = today;
+    if (!dateInput.value) dateInput.value = today;
   }
 
   const trialForm = document.getElementById('trial-form');

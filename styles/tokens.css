@@ -1,36 +1,32 @@
 :root {
-  --bg-obsidian: #0b0c0e;
-  --bg-obsidian-elevated: #14161a;
-  --bg-warm-concrete: #f4f3ef;
-  --bg-warm-card: #ffffff;
-  --accent-volt: #ff5a1f;
-  --accent-volt-hover: #ff6e3a;
-  --accent-steel: #e8eaed;
-  --text-light: #f5f6f8;
+  /* BNAVAT / IRON & VOLT signature system */
+  --bg-obsidian: #0B0C0E;
+  --bg-obsidian-elevated: #14161A;
+  --bg-warm-concrete: #F4F3EF;
+  --bg-warm-card: #FFFFFF;
+  --accent-volt: #FF5A1F;
+  --accent-volt-hover: #FF7040;
+  --accent-steel: #E8EAED;
+  --text-light: #F5F6F8;
   --text-light-muted: rgba(245, 246, 248, 0.72);
   --text-dark: #111214;
   --text-dark-muted: rgba(17, 18, 20, 0.68);
-  --border-dark: rgba(255, 255, 255, 0.14);
+  --border-dark: rgba(232, 234, 237, 0.15);
   --border-light: rgba(17, 18, 20, 0.12);
-  --glass-bg: rgba(16, 18, 22, 0.62);
+  --glass-bg: rgba(20, 22, 26, 0.72);
   --glass-blur: blur(18px);
-
-  --font-display: 'Bebas Neue', 'Chakra Petch', Impact, 'Arial Narrow', sans-serif;
+  --glass-border: 1px solid rgba(232, 234, 237, 0.16);
+  --font-display: 'Bebas Neue', 'Chakra Petch', Impact, 'Arial Narrow', system-ui, sans-serif;
   --font-body: 'Plus Jakarta Sans', 'Chakra Petch', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-utility: 'Plus Jakarta Sans', 'Arial', sans-serif;
-
+  --font-utility: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --radius-pill: 999px;
   --radius-lg: 20px;
   --radius-md: 14px;
   --radius-sm: 10px;
   --container-max: 1200px;
-
   --z-preloader: 90;
   --z-nav: 50;
   --z-drawer: 40;
   --z-overlay: 20;
   --z-canvas: 1;
 }
-
-
-:root{--bg-obsidian:#0B0C0E;--bg-obsidian-elevated:#14161A;--bg-warm-concrete:#F4F3EF;--accent-volt:#FF5A1F;--accent-steel:#E8EAED;--glass-bg:rgba(20,22,26,.68);--glass-blur:blur(18px);--font-display:'Bebas Neue','Chakra Petch',Impact,'Arial Narrow',sans-serif;--font-body:'Plus Jakarta Sans','Chakra Petch',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}

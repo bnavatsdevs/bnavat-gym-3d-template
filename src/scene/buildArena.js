@@ -157,6 +157,10 @@ function makeArchitecture(root,materials){
   for(let x=-3.6;x<=3.61;x+=1.2){box(root,materials.rackSteel,[.045,2.35,.035],[x,1.28,-3.575],false);box(root,materials.ledBar,[.025,1.55,.025],[x+.12,1.72,-3.565],false);}
   [-4.42,4.42].forEach(x=>{box(root,materials.wallConcrete,[.16,1.55,7.2],[x,.775,0]);box(root,materials.brushedSteel,[.2,.055,7.2],[x,1.57,0],false);[-3.35,0,3.35].forEach(z=>{box(root,materials.rackSteel,[.12,2.75,.12],[x,1.375,z]);box(root,materials.ledBar,[.045,1.35,.045],[x*.985,2.05,z],false);});});
   [-3.45,3.45].forEach(x=>{box(root,materials.wallConcrete,[2.1,.72,.16],[x,.36,3.68]);box(root,materials.brushedSteel,[2.1,.045,.2],[x,.74,3.68],false);});
+  // Entry portal frames the open front aperture without blocking the reception sightline.
+  [-2.42,2.42].forEach(x=>{box(root,materials.rackSteel,[.11,2.55,.12],[x,1.275,3.48]);box(root,materials.ledBar,[.035,1.95,.035],[x,1.55,3.405],false);});
+  box(root,materials.brushedSteel,[4.95,.11,.14],[0,2.58,3.48],false);
+  box(root,materials.bumperVolt,[4.7,.025,.025],[0,2.515,3.395],false);
   [-3.15,-1.05,1.05,3.15].forEach(z=>{box(root,materials.rackSteel,[8.25,.07,.09],[0,3,z],false);box(root,materials.ledBar,[7.85,.035,.085],[0,2.94,z],false);});
   [-3.2,0,3.2].forEach(x=>box(root,materials.brushedSteel,[.045,.035,6.65],[x,2.88,0],false));
 }
@@ -184,6 +188,7 @@ export function buildArenaScene(scene, materials, profile, hotspots = []) {
   const cardio = makeCardioRow(materials);
   const freeWeights = makeDumbbellsAndCable(materials);
   makeArchitecture(root, materials);
+  makeFloorZones(root, materials);
   root.add(reception, deadlift, rack, bench, cardio, freeWeights);
 
   // Floor inlays make the circulation routes and training bays legible.
