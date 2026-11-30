@@ -1195,3 +1195,20 @@
   .hero-actions { grid-template-columns: 1fr; }
   .hero-actions a { width: 100%; }
 }
+
+
+/* Zone detail becomes a compact bottom sheet on touch layouts, never a centered overlay. */
+@media (max-width: 640px) {
+  .hotspot-drawer {
+    left: 1rem;
+    right: 1rem;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    width: auto;
+    max-height: min(42svh, 360px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 16px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+}
