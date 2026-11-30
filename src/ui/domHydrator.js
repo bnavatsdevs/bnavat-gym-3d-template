@@ -25,6 +25,24 @@ export function hydrateDom(config) {
   setText('nav-brand-text', config.clubName);
   setText('footer-brand-text', config.clubName);
   setText('hero-watermark', config.watermarkText);
+  // Reassert the intro's visible state on every hydration; the 3D layer must
+  // never be allowed to suppress the semantic HTML copy or its actions.
+  const heroEditorial = document.querySelector('.hero-editorial');
+  if (heroEditorial) {
+    heroEditorial.hidden = false;
+    heroEditorial.removeAttribute('aria-hidden');
+    heroEditorial.style.visibility = 'visible';
+    heroEditorial.style.opacity = '1';
+  }
+  ['hero-eyebrow', 'hero-headline', 'hero-subline', 'hero-primary-cta', 'hero-secondary-cta'].forEach((id) => {
+    const node = document.getElementById(id);
+    if (node) {
+      node.hidden = false;
+      node.removeAttribute('aria-hidden');
+      node.style.visibility = 'visible';
+      node.style.opacity = '1';
+    }
+  });
   setText('hero-eyebrow', config.hero?.eyebrow);
   setText('hero-headline', config.hero?.headline);
   setText('hero-subline', config.hero?.subline);
