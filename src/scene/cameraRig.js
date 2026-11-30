@@ -4,9 +4,9 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 export function createCameraRig(camera, domElement, presets = []) {
   const controls = new OrbitControls(camera, domElement);
   controls.enableDamping = true;
-  controls.dampingFactor = 0.065;
-  controls.minDistance = 2.1;
-  controls.maxDistance = 12.5;
+  controls.dampingFactor = 0.075;
+  controls.minDistance = 3.2;
+  controls.maxDistance = 18;
   controls.maxPolarAngle = Math.PI * 0.485;
   controls.minPolarAngle = 0.18;
   controls.target.set(0, 1.05, 0);
