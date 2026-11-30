@@ -80,6 +80,15 @@ function buildOlympicBarbell(materials) {
   shaft.castShadow = true;
   barGroup.add(shaft);
 
+  // Fine steel knurl bands make the Olympic shaft read as a real training bar.
+  const knurlGeo = new THREE.TorusGeometry(0.0175, 0.0018, 6, 12);
+  [-0.25, -0.22, -0.19, -0.16, -0.13, 0.13, 0.16, 0.19, 0.22, 0.25].forEach((x) => {
+    const knurl = new THREE.Mesh(knurlGeo, materials.bumperBlack);
+    knurl.rotation.y = Math.PI / 2;
+    knurl.position.x = x;
+    barGroup.add(knurl);
+  });
+
   const collarGeo = createCollarGeometry();
   const plateConfigs = [
     { x: 0.72, radius: 0.225, thickness: 0.042, mat: materials.bumperVolt },
