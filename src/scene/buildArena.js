@@ -271,7 +271,7 @@ function buildWalker(materials,index) {
   actor.userData.walkLimbs=limbs;return actor;
 }
 function buildWalkers(root,materials) {
-  const route=[[-4.15,-2.35],[-2.1,-4.65],[1.8,-4.65],[4.9,-2.2],[4.8,1.45],[2.2,2.85],[-2.8,2.85],[-4.55,.65]].map(([x,z])=>new THREE.Vector3(x,0,z));
+  const route=[[-4.15,-2.35],[-2.1,-4.65],[1.8,-4.65],[4.9,-2.2],[4.8,1.45],[2.2,3.15],[-2.8,3.15],[-4.55,.65]].map(([x,z])=>new THREE.Vector3(x,0,z));
   const walkers=[];for(let i=0;i<4;i++){const actor=buildWalker(materials,i);actor.scale.setScalar(i===0?.94:.88);root.add(actor);walkers.push({actor,routeIndex:i*2,progress:i*.19,speed:.22+i*.018});}
   return {route,walkers};
 }
@@ -393,7 +393,7 @@ export function buildArenaScene(scene, materials, profile, hotspots = []) {
       walker.progress += walker.speed*dt/Math.max(from.distanceTo(to),.01);
       if(walker.progress>=1){walker.progress-=1;walker.routeIndex=(walker.routeIndex+1)%pedestrianSystem.route.length;}
       const a=pedestrianSystem.route[walker.routeIndex], b=pedestrianSystem.route[(walker.routeIndex+1)%pedestrianSystem.route.length];
-      walker.actor.position.lerpVectors(a,b,walker.progress);walker.actor.rotation.y=Math.atan2(b.x-a.x,b.z-a.z);
+      walker.actor.position.lerpVectors(a,b,walker.progress);const heading=Math.atan2(b.x-a.x,b.z-a.z);const turn=Math.atan2(Math.sin(heading-walker.actor.rotation.y),Math.cos(heading-walker.actor.rotation.y));walker.actor.rotation.y+=turn*(1-Math.exp(-7*dt));
       const stride=elapsed*4.8+walker.routeIndex*1.7;walker.actor.position.y=Math.abs(Math.sin(stride*2))*.035;
       walker.actor.userData.walkLimbs.forEach(({pivot,phase})=>{pivot.rotation.x=Math.sin(stride+phase)*.42;});
     });
