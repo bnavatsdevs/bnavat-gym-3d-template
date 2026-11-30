@@ -48,7 +48,7 @@ export class SceneManager {
 
     this.clock = new THREE.Clock();
     this.rafId = null;
-    this.isPaused = false;
+    this.isPaused = document.hidden;
     this.contextLost = false;
 
     this.bindEvents();
@@ -89,6 +89,7 @@ export class SceneManager {
     const width = Math.max(1, this.canvas.clientWidth || window.innerWidth);
     const height = Math.max(1, this.canvas.clientHeight || window.innerHeight);
     this.camera.aspect = width / height;
+    this.camera.fov = width <= 1024 && height > width ? 76 : 48;
     this.camera.updateProjectionMatrix();
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.profile.maxDpr));
     this.renderer.setSize(width, height, false);
@@ -96,7 +97,7 @@ export class SceneManager {
 
   handleVisibilityChange = () => {
     this.isPaused = document.hidden;
-    if (!this.isPaused && !this.contextLost && !this.rafId) {
+    if (!this.isPaused && !this.contextLost && !this.rafId && !this.reducedMotion) {
       this.clock.getDelta();
       this.loop();
     }
