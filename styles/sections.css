@@ -1329,3 +1329,33 @@
 }
 @media(max-width:380px){.hero-actions{grid-template-columns:1fr}.hero-actions a{width:100%}.hero-headline{font-size:clamp(2.55rem,11vw,3.2rem)}}
 @media(max-width:640px){.hotspot-drawer{left:1rem;right:1rem;bottom:max(1rem,env(safe-area-inset-bottom));width:auto;max-height:min(42svh,360px);overflow-y:auto;overscroll-behavior:contain;border-radius:16px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}}
+
+/* Final mobile fit: keep every camera preset reachable and the date field aligned. */
+@media (max-width: 640px) {
+  .camera-buttons {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-right: 0.75rem;
+  }
+
+  .camera-buttons::-webkit-scrollbar {
+    display: none;
+  }
+
+  .camera-buttons .cam-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  #trial-form #start-date {
+    width: 100%;
+    max-width: 100%;
+    display: block;
+  }
+}
