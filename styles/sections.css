@@ -1359,3 +1359,124 @@
     display: block;
   }
 }
+
+
+/* BNAVAT polish pass: fitted IV badge + tighter, consistent vertical rhythm. */
+.brand-mark { gap: .48rem; }
+.brand-dot {
+  width: 2.05rem;
+  height: 2.05rem;
+  min-width: 2.05rem;
+  flex: 0 0 2.05rem;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: .62rem;
+  background: var(--accent-volt);
+  box-shadow: 0 0 12px rgba(255,90,31,.22);
+  line-height: 0;
+}
+.brand-dot svg {
+  display: block;
+  width: 1.72rem;
+  height: 1.72rem;
+  overflow: hidden;
+  fill: var(--bg-obsidian);
+  flex: none;
+}
+
+/* Hero copy, action spacing and metric strip. Keep the stage geometry untouched. */
+.hero-editorial { gap: .72rem; }
+.hero-eyebrow { margin-bottom: .42rem; }
+.hero-headline { margin-bottom: .58rem; }
+.hero-subline { margin-bottom: .78rem; line-height: 1.46; }
+.hero-actions { gap: .55rem; }
+.hero-controls { margin-top: .55rem; }
+.metrics-bar { padding-block: .68rem; gap: .72rem; }
+.metric-item { gap: .08rem; }
+
+/* Editorial sections and their internal blocks. */
+.section-light,
+.section-dark { padding-block: 4.15rem; }
+.section-header { gap: 1.35rem; margin-bottom: 1.8rem; }
+.filter-tabs { gap: .42rem; margin-bottom: 1.35rem; }
+.cards-grid { gap: .95rem; }
+.program-card { padding: 1.25rem; gap: .88rem; }
+.program-title { margin-top: .22rem; }
+.program-summary { margin-top: .28rem; }
+.pricing-grid { gap: 1rem; }
+.plan-card { padding: 1.4rem; gap: 1.1rem; }
+.plan-price-row { margin-top: .62rem; }
+.plan-perks { gap: .45rem; margin-top: .82rem; }
+.review-card { padding: 1.2rem; gap: .75rem; }
+.faq-block { margin-top: 2.7rem; }
+.faq-title { margin-bottom: .9rem; }
+.faq-list { gap: .5rem; }
+.faq-trigger { padding: .85rem 1.05rem; }
+.faq-answer { padding: 0 1.05rem .9rem; }
+.trial-layout { gap: 1rem; }
+.trial-form,
+.location-card { padding: 1.25rem; }
+.form-row { gap: .8rem; }
+.field-group { gap: .38rem; }
+.location-meta { gap: .8rem; }
+.location-actions { gap: .55rem; }
+.site-footer { padding-block: 2.65rem 2.35rem; }
+.footer-inner { gap: clamp(1rem, 2.4vw, 2.2rem); }
+.footer-brand-column,
+.footer-credit-column { gap: .7rem; }
+.footer-column { gap: .55rem; }
+
+/* Compact rhythm scales down smoothly without shrinking tap targets or text. */
+@media (max-width: 1024px) {
+  .section-light,
+  .section-dark { padding-block: 3.35rem; }
+  .section-header { margin-bottom: 1.45rem; }
+  .faq-block { margin-top: 2.2rem; }
+  .site-footer { padding-block: 2.35rem 2rem; }
+}
+@media (max-width: 640px) {
+  .brand-mark { gap: .38rem; font-size: .9rem; letter-spacing: .085em; }
+  .brand-dot {
+    width: 1.9rem;
+    height: 1.9rem;
+    min-width: 1.9rem;
+    flex-basis: 1.9rem;
+    border-radius: .56rem;
+  }
+  .brand-dot svg { width: 1.6rem; height: 1.6rem; }
+  .section-light,
+  .section-dark { padding-block: 2.65rem; }
+  .section-header { gap: .7rem; margin-bottom: 1.15rem; }
+  .section-title-light,
+  .section-title-dark { line-height: .98; }
+  .section-lead-light,
+  .section-lead-dark { line-height: 1.42; }
+  .filter-tabs { margin-bottom: 1rem; gap: .38rem; }
+  .tab-btn { padding: .52rem .82rem; }
+  .cards-grid { gap: .72rem; }
+  .program-card,
+  .plan-card,
+  .review-card { padding: 1.05rem; gap: .72rem; }
+  .pricing-grid { gap: .75rem; }
+  .plan-perks { margin-top: .65rem; gap: .38rem; }
+  .faq-block { margin-top: 1.75rem; }
+  .faq-title { margin-bottom: .72rem; }
+  .faq-trigger { padding: .78rem .9rem; font-size: .92rem; }
+  .faq-answer { padding: 0 .9rem .8rem; }
+  .trial-layout { gap: .75rem; }
+  .trial-form,
+  .location-card { padding: 1rem; }
+  .form-row { gap: .65rem; }
+  .location-actions { gap: .48rem; }
+  .hero-section { row-gap: .52rem; }
+  .hero-editorial { margin-bottom: .55rem; }
+  .hero-headline { margin-bottom: .42rem; }
+  .hero-subline { margin-bottom: .55rem; }
+  .hero-actions { gap: .45rem; }
+  .hero-controls { margin-top: .05rem; }
+  .metrics-bar { margin-top: .05rem; padding-block: .62rem; gap: .55rem .35rem; }
+  .site-footer { padding-block: 1.9rem 1.7rem; }
+  .footer-inner { gap: 1.2rem .85rem; }
+  .footer-column { gap: .48rem; }
+}
